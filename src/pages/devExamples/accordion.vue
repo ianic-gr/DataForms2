@@ -1,5 +1,6 @@
-<script setup>
-const api = {
+<script setup lang="ts">
+import type { FormApi } from "@/types";
+const api: FormApi = {
   rows: [
     {
       accordion: {

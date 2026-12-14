@@ -1,9 +1,11 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { InputConfig, InputOptions, InputEvents } from "@/types";
   import DOMPurify from "dompurify";
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -11,11 +13,11 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });

@@ -1,10 +1,11 @@
 import { computed } from "vue";
 import { useDataformsStore } from "@/stores/dataFormsStore";
+import type { AnyRecord, Conditionals } from "@/types";
 
-export function useConditionals(formID) {
+export function useConditionals(formID: string) {
   const { getCurrentForm } = useDataformsStore();
 
-  const formFields = computed(() => {
+  const formFields = computed<AnyRecord>(() => {
     const currentForm = getCurrentForm(formID);
     return currentForm?.fields ?? {};
   });
@@ -23,14 +24,14 @@ export function useConditionals(formID) {
    *
    * @var		Boolean	showOnConditions
    */
-  const showOnConditions = (conditionals) => {
+  const showOnConditions = (conditionals?: Conditionals): boolean => {
     if (!conditionals || !conditionals.length) {
       return true;
     }
 
-    const conditionalArr = [0];
+    const conditionalArr: number[] = [0];
     conditionals.forEach((batch, i) => {
-      const conditionalBatchArr = [0];
+      const conditionalBatchArr: number[] = [0];
 
       Object.entries(batch).forEach(([key, value], i) => {
         conditionalBatchArr[i] = 0;

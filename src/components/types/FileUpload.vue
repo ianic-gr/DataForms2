@@ -1,12 +1,14 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { DataformsPluginOptions, GalleryFile, InputConfig, InputOptions, InputEvents, UploadedFile } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
 
-  const dataformsPluginOptions = inject("dataformsPluginOptions");
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -14,7 +16,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -22,7 +24,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -33,9 +35,9 @@
     initialValue: props.options.default,
   });
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<string>("return");
 
-  const uploadedFiles = ref([]);
+  const uploadedFiles = ref<UploadedFile[]>([]);
   const key = ref(0);
 
   const isMultiple = computed(() => !!props.input.options?.multiple);
@@ -45,7 +47,7 @@
     return Array.isArray(props.input.preview) ? props.input.preview : [props.input.preview];
   });
 
-  const submitFiles = (files) => {
+  const submitFiles = (files: UploadedFile[]) => {
     uploadedFiles.value = files;
     const submittedFiles = files.map((v) => v.file);
 
@@ -56,13 +58,13 @@
     }
   };
 
-  const deleteFiles = (files) =>
-    files.reduce((promise, file) => promise.then(() => props.input.onDelete?.(file)), Promise.resolve());
+  const deleteFiles = (files: GalleryFile[]) =>
+    files.reduce<Promise<unknown>>((promise, file) => promise.then(() => props.input.onDelete?.(file)), Promise.resolve());
 
-  const fileNames = (v) => {
+  const fileNames = (v: unknown) => {
     if (v === null || v === undefined) return "";
     return (Array.isArray(v) ? v : [v])
-      .map((item) => item?.name ?? "")
+      .map((item: { name?: string } | null) => item?.name ?? "")
       .filter(Boolean)
       .join(", ");
   };

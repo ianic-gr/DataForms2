@@ -1,8 +1,9 @@
-<script setup>
+<script setup lang="ts">
+import type { FormApi } from "@/types";
 import Alias from "@/components/examples/dynamic/alias/index.vue";
 import Map from "@/components/examples/dynamic/Map.vue";
 
-const api = {
+const api: FormApi = {
   rows: [
     {
       input: [

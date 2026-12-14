@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useInputEvents } from "@/composables/useInputEvents";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
@@ -8,7 +10,7 @@
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -16,7 +18,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -24,7 +26,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -37,7 +39,7 @@
 
   const { onSelect } = useInputEvents(props);
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<unknown>("return");
 
   watch(
     fieldValue,
@@ -53,25 +55,25 @@
 
   // Assign a new value instead of mutating in place. The watchers are not
   // deep, so `splice` would update the chips but not vee-validate or the store.
-  const removeSelection = (index) => {
+  const removeSelection = (index: number) => {
     if (Array.isArray(fieldValue.value)) {
-      fieldValue.value = fieldValue.value.filter((_, i) => i !== index);
+      fieldValue.value = fieldValue.value.filter((_: unknown, i: number) => i !== index);
     } else {
       fieldValue.value = null;
     }
   };
 
-  const isKnownItem = (item) => !!props.options.items?.some((o) => JSON.stringify(o) === JSON.stringify(item.raw));
+  const isKnownItem = (item: { raw: unknown }) => !!props.options.items?.some((o: unknown) => JSON.stringify(o) === JSON.stringify(item.raw));
 </script>
 
 <template>
   <div>
     <v-combobox
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :error-messages="errorMessage"
       v-on="events"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
       @change="onSelect"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">

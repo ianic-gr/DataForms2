@@ -1,29 +1,30 @@
-import { ref, onMounted, nextTick } from "vue";
+import { ref, computed, onMounted, nextTick } from "vue";
 import { useDataformsStore } from "@/stores/dataFormsStore";
+import type { Column, SubLayoutProps } from "@/types";
 
-export function useLeafValidation(props) {
+export function useLeafValidation(props: SubLayoutProps) {
   const { isFormValid, getCurrentForm } = useDataformsStore();
 
-  const formLeaves = ref({});
+  const formLeaves = ref<Record<string, number>>({});
 
   const leaf = computed({
     get() {
       return formLeaves.value?.[props.id] ?? 0;
     },
-    set(v) {
+    set(v: number) {
       formLeaves.value[props.id] = v;
     },
   });
 
-  const handleLeafError = async (formID) => {
-    let errorLeaves = [];
+  const handleLeafError = async (formID: string) => {
+    let errorLeaves: number[] = [];
 
     if (!isFormValid(formID)) {
       // Bigger leaf number to force retoggle.
       formLeaves.value[formID] = 9999;
 
       props.items.forEach((item, key) => {
-        const fields = getCurrentForm(formID).errors;
+        const fields = getCurrentForm(formID)!.errors;
 
         // Input fields and dynamic component input fields
         const inputGroupsFields = item.inputGroups?.flatMap((inputGroup) => {
@@ -36,7 +37,7 @@ export function useLeafValidation(props) {
           ...(inputGroupsFields ?? []),
         ].filter(Boolean);
 
-        allFields?.forEach((element) => {
+        allFields?.forEach((element: Column) => {
           const fieldErrors = Object.keys(element).filter((inputKey) => {
             return fields[inputKey] && fields[inputKey].length > 0;
           });

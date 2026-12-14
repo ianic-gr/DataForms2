@@ -4,7 +4,7 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 import { defineComponent } from "vue";
 import MarkdownPreview from "@uivjs/vue-markdown-preview";
 import "@uivjs/vue-markdown-preview/markdown.css";
@@ -61,7 +61,7 @@ export default {
 Here’s a simple example of how to use the \`DataForm\` component with a contact form:
 
 \`\`\`js
-const api = {
+const api: FormApi = {
   rows: [
     {
       input: [

@@ -1,7 +1,9 @@
 import { useFieldType } from "@/composables/useFieldType";
 import moment from "moment";
+import type { Moment, MomentInput } from "moment";
+import type { FieldTypeProps, TempDate } from "@/types";
 
-export function useDateTimeFieldType(props) {
+export function useDateTimeFieldType(props: FieldTypeProps) {
   // Base field type setup
   const _useFieldType = useFieldType(props);
   const { field } = _useFieldType;
@@ -9,62 +11,62 @@ export function useDateTimeFieldType(props) {
   const defaultDateFormat = "MM-DD-YYYY";
   const defaultTimeFormat = "HH:mm";
 
-  const tempDate = ref("");
-  const tempTime = ref("");
+  const tempDate = ref<TempDate>("");
+  const tempTime = ref<string | null>("");
   const isInitializing = ref(false);
   const isFirstSync = ref(true);
 
-  const format = computed(() => props.options?.returnFormat ?? `${defaultDateFormat} ${defaultTimeFormat}`);
-  const dateFormat = computed(() => format.value.split(" ")[0] ?? defaultDateFormat);
-  const displayFormat = computed(() => props.options?.format ?? defaultDateFormat);
+  const format = computed<string>(() => props.options?.returnFormat ?? `${defaultDateFormat} ${defaultTimeFormat}`);
+  const dateFormat = computed<string>(() => format.value.split(" ")[0] ?? defaultDateFormat);
+  const displayFormat = computed<string>(() => props.options?.format ?? defaultDateFormat);
 
-  const isMultiple = computed(
-    () => props.input.type === "datepicker" && props.options?.datepicker && "multiple" in props.options.datepicker
+  const isMultiple = computed<boolean>(
+    () => !!(props.input.type === "datepicker" && props.options?.datepicker && "multiple" in props.options.datepicker)
   );
 
-  const parseDateTime = (value, format) => {
+  const parseDateTime = (value: MomentInput, format: string): Moment | null => {
     const parsed = moment(value, format);
     return parsed.isValid() ? parsed : null;
   };
 
-  const formatDateTime = (value, outputFormat) => {
+  const formatDateTime = (value: MomentInput, outputFormat: string) => {
     const parsed = parseDateTime(value, format.value);
     return parsed ? parsed.format(outputFormat) : "";
   };
 
-  const handleMultipleDefaultValue = (defaultVal) => {
+  const handleMultipleDefaultValue = (defaultVal: unknown) => {
     if (!Array.isArray(defaultVal)) return null;
 
-    if (props.options.datepicker.multiple === "range" && defaultVal.length === 2) {
-      const [startDate, endDate] = defaultVal.map((val) => parseDateTime(val, format.value));
+    if (props.options.datepicker!.multiple === "range" && defaultVal.length === 2) {
+      const [startDate, endDate] = defaultVal.map((val: MomentInput) => parseDateTime(val, format.value));
       if (startDate?.isValid() && endDate?.isValid()) {
-        const dates = [];
+        const dates: string[] = [];
         let currentDate = startDate.clone();
-        while (currentDate.isSameOrBefore(endDate)) {
+        while (currentDate.isSameOrBefore(endDate!)) {
           dates.push(currentDate.format(format.value));
           currentDate.add(1, "days");
         }
         return {
           fieldValue: dates,
-          tempDateValue: dates.map((date) => parseDateTime(date, format.value).toDate()),
+          tempDateValue: dates.map((date) => parseDateTime(date, format.value)!.toDate()),
         };
       }
     } else {
       const validDates = defaultVal
-        .map((val) => {
+        .map((val: MomentInput) => {
           const parsedDate = parseDateTime(val, format.value);
           return parsedDate?.isValid() ? parsedDate.format(format.value) : null;
         })
-        .filter(Boolean);
+        .filter((v): v is string => Boolean(v));
       return {
         fieldValue: validDates,
-        tempDateValue: validDates.map((date) => parseDateTime(date, format.value).toDate()),
+        tempDateValue: validDates.map((date) => parseDateTime(date, format.value)!.toDate()),
       };
     }
     return null;
   };
 
-  const syncTempValuesFromField = (value) => {
+  const syncTempValuesFromField = (value: any) => {
     if (!value) {
       tempDate.value = "";
       tempTime.value = "";
@@ -80,14 +82,14 @@ export function useDateTimeFieldType(props) {
         tempTime.value = parsedDateTime.format(defaultTimeFormat);
       }
     } else if (isMultiple.value && Array.isArray(value)) {
-      if (isFirstSync.value && props.options.datepicker.multiple === "range" && value.length === 2) {
+      if (isFirstSync.value && props.options.datepicker!.multiple === "range" && value.length === 2) {
         const result = handleMultipleDefaultValue(value);
         if (result) {
           const newFieldValue = result.fieldValue;
           const isSame =
             Array.isArray(field.value) &&
             field.value.length === newFieldValue.length &&
-            field.value.every((v, i) => v === newFieldValue[i]);
+            field.value.every((v: unknown, i: number) => v === newFieldValue[i]);
 
           if (!isSame) {
             field.value = newFieldValue;
@@ -96,11 +98,11 @@ export function useDateTimeFieldType(props) {
         }
       } else {
         tempDate.value = value
-          .map((date) => {
+          .map((date: MomentInput) => {
             const parsed = parseDateTime(date, format.value);
             return parsed?.isValid() ? parsed.toDate() : null;
           })
-          .filter(Boolean);
+          .filter((d: Date | null): d is Date => Boolean(d));
       }
     } else {
       const parsedDate = parseDateTime(value, format.value);
@@ -117,24 +119,24 @@ export function useDateTimeFieldType(props) {
 
   const date = computed({
     get: () => {
-      const fieldValue = tempDate.value ?? field.value;
+      const fieldValue: TempDate | string | string[] = tempDate.value ?? field.value;
       if (!fieldValue) return null;
 
       if (isMultiple.value && Array.isArray(fieldValue)) {
         return fieldValue
-          .map((val) => {
+          .map((val: Date | string) => {
             if (val instanceof Date) return val;
             const parsedDate = parseDateTime(val, dateFormat.value);
             return parsedDate?.isValid() ? parsedDate.toDate() : null;
           })
-          .filter(Boolean);
+          .filter((d): d is Date => Boolean(d));
       }
 
       if (fieldValue instanceof Date) return fieldValue;
-      const parsedDate = parseDateTime(fieldValue, dateFormat.value);
+      const parsedDate = parseDateTime(fieldValue as MomentInput, dateFormat.value);
       return parsedDate?.isValid() ? parsedDate.toDate() : null;
     },
-    set: (value) => {
+    set: (value: Date | Date[] | null) => {
       if (isInitializing.value) return;
 
       if (!value) {
@@ -145,14 +147,14 @@ export function useDateTimeFieldType(props) {
 
       if (isMultiple.value && Array.isArray(value)) {
         tempDate.value = value;
-        field.value = value.map((val) => moment(val).format(dateFormat.value));
+        field.value = value.map((val: Date) => moment(val).format(dateFormat.value));
       } else {
         tempDate.value = value;
         if (props.input.type === "dateTimePicker" && tempTime.value) {
-          const dateTime = moment(value).format("YYYY-MM-DD") + " " + tempTime.value;
+          const dateTime = moment(value as Date).format("YYYY-MM-DD") + " " + tempTime.value;
           field.value = moment(dateTime).format(format.value);
         } else {
-          field.value = moment(value).format(dateFormat.value);
+          field.value = moment(value as Date).format(dateFormat.value);
         }
       }
     },
@@ -164,12 +166,12 @@ export function useDateTimeFieldType(props) {
       const parsedDateTime = parseDateTime(field.value, format.value);
       return parsedDateTime?.isValid() ? parsedDateTime.format(defaultTimeFormat) : null;
     },
-    set: (value) => {
+    set: (value: string | null) => {
       if (isInitializing.value) return;
 
       tempTime.value = value;
       if (tempDate.value) {
-        const dateTime = moment(tempDate.value).format("YYYY-MM-DD") + " " + value;
+        const dateTime = moment(tempDate.value as MomentInput).format("YYYY-MM-DD") + " " + value;
         field.value = moment(dateTime).format(format.value);
       }
     },
@@ -180,7 +182,7 @@ export function useDateTimeFieldType(props) {
 
     if (isMultiple.value && Array.isArray(field.value)) {
       if (field.value.length > 1) {
-        if (props.options.datepicker.multiple === "range") {
+        if (props.options.datepicker!.multiple === "range") {
           const [startDate, endDate] = [
             parseDateTime(field.value[0], dateFormat.value),
             parseDateTime(field.value[field.value.length - 1], dateFormat.value),

@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
   import { deepEqual } from "@/utils/deepEqual";
@@ -7,7 +9,7 @@
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -15,7 +17,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -23,7 +25,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -34,7 +36,7 @@
     initialValue: props.options.default,
   });
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<unknown>("return");
 
   watch(
     fieldValue,
@@ -53,10 +55,10 @@
   <div>
     <v-textarea
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :error-messages="errorMessage"
       v-on="events"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">
         <slot :name="inputSlot.template" v-bind="slotProps" />

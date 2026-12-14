@@ -1,9 +1,10 @@
-<script setup>
+<script setup lang="ts">
+import type { FormApi } from "@/types";
   const dataForm = ref();
   const binder = ref({});
   const result = ref(null);
 
-  const api = {
+  const api: FormApi = {
     rows: [
       {
         input: [

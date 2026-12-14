@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import moment from "moment";
   import { useDateTimeFieldType } from "@/composables/useDateTimeFieldType";
   import { useField } from "vee-validate";
@@ -7,7 +9,7 @@
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -15,7 +17,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -23,7 +25,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -35,7 +37,7 @@
   const { field, currentFormData, date, time, formattedDateTime, defaultDateFormat, defaultTimeFormat } =
     useDateTimeFieldType(props);
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<string>("return");
 
   const dialog = ref(false);
   const pickerTab = ref("date");
@@ -54,7 +56,7 @@
 
   const saveDate = () => {
     if (date.value) {
-      const datePart = moment(date.value).format(defaultDateFormat);
+      const datePart = moment(date.value as Date).format(defaultDateFormat);
       const timePart = time.value ?? "00:00";
 
       field.value = moment(`${datePart} ${timePart}`, `${defaultDateFormat} ${defaultTimeFormat}`).format(
@@ -89,7 +91,7 @@
   <div>
     <v-text-field
       :model-value="formattedDateTime"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       readonly
       :error-messages="errorMessage"
       @click:clear="clear"

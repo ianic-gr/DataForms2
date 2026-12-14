@@ -1,5 +1,6 @@
-<script setup>
-const api = {
+<script setup lang="ts">
+import type { FormApi } from "@/types";
+const api: FormApi = {
   rows: [
     {
       title: "Multiple File Input",
@@ -16,7 +17,7 @@ const api = {
               mimes: "image/*",
             },
             events: {
-              onDelete: (item) => {
+              onDelete: (item: unknown) => {
                 console.log(item);
               },
             },

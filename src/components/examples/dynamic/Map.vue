@@ -1,11 +1,19 @@
-<script setup>
+<script setup lang="ts">
+import type { DataformsStore } from "@/stores/dataFormsStore";
+import type { PropType } from "vue";
+import type { Column, FormState } from "@/types";
+
+// Leaflet is loaded at runtime from a CDN (see installMap), so it is only available as a global.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+declare const L: any;
+
 const props = defineProps({
   id: {
     required: true,
     type: String,
   },
   fields: {
-    type: Array,
+    type: Array as PropType<Column[]>,
     default: () => {
       return [];
     },
@@ -16,13 +24,13 @@ const props = defineProps({
   },
 });
 
-const store = inject("dataformsStore");
-const currentForm = ref({});
-const map = ref(null);
-const marker = ref(null);
+const store = inject<DataformsStore>("dataformsStore")!;
+const currentForm = ref<Partial<FormState>>({});
+const map = ref<any>(null);
+const marker = ref<any>(null);
 
 const initMap = () => {
-  currentForm.value = store.getCurrentForm(props.id);
+  currentForm.value = store.getCurrentForm(props.id)!;
 
   // Create a map centered at a specific location
   map.value = L.map("map").setView([40.6212503, 22.9048278], 13);
@@ -38,11 +46,11 @@ const initMap = () => {
   marker.value = L.marker([40.6212503, 22.9048278], { draggable: true }).addTo(map.value);
 
   // Listen for the dragend event to get the new position
-  marker.value.on("dragend", function (event) {
+  marker.value.on("dragend", function () {
     const { lat, lng } = marker.value.getLatLng();
 
-    currentForm.value.fields.latitude = lat;
-    currentForm.value.fields.longitude = lng;
+    currentForm.value.fields!.latitude = lat;
+    currentForm.value.fields!.longitude = lng;
   });
 };
 
@@ -61,7 +69,7 @@ const installMap = () => {
   scriptTag.onload = () => initMap();
 };
 
-const setPoint = (latitude, longitude) => {
+const setPoint = (latitude: number, longitude: number) => {
   if (!latitude || !longitude) return;
 
   const newLatLng = new L.LatLng(latitude, longitude);
@@ -83,7 +91,8 @@ watch(
 
 watch(
   () => currentForm.value.fields,
-  async ({ latitude, longitude }) => {
+  async (fields) => {
+    const { latitude, longitude } = fields ?? {};
     await nextTick();
 
     setPoint(latitude, longitude);

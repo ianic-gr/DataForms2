@@ -1,15 +1,17 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, DataformsPluginOptions, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
   import { deepEqual } from "@/utils/deepEqual";
 
   defineOptions({ inheritAttrs: false });
 
-  const dataformsPluginOptions = inject("dataformsPluginOptions");
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -17,7 +19,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -25,7 +27,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -44,9 +46,9 @@
     showPassword.value ? dataformsPluginOptions?.icons.eye : dataformsPluginOptions?.icons.eyeOff
   );
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<string>("return");
 
-  const mask = (v) => "*".repeat(String(v ?? "").length);
+  const mask = (v: unknown) => "*".repeat(String(v ?? "").length);
 
   watch(
     fieldValue,
@@ -68,12 +70,12 @@
   <div>
     <v-text-field
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :append-inner-icon="fieldIcon"
       :type="fieldType"
       :error-messages="errorMessage"
       @click:append-inner="showPassword = !showPassword"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">
         <slot :name="inputSlot.template" v-bind="slotProps" />

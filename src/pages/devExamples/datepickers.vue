@@ -1,10 +1,11 @@
-<script setup>
+<script setup lang="ts">
+import type { FormApi } from "@/types";
 import { useDate } from "vuetify";
 
 const adapter = useDate();
 const result = ref(null);
 
-const api = {
+const api: FormApi = {
   rows: [
     {
       input: [
@@ -18,7 +19,7 @@ const api = {
               format: "DD/MM/YYYY",
               returnFormat: "MM-DD-YYYY",
               datepicker: {
-                allowedDates: (val) => {
+                allowedDates: (val: unknown) => {
                   return parseInt(adapter.toISO(val).split("-")[2], 10) % 2 === 0;
                 },
               },
@@ -35,14 +36,14 @@ const api = {
               format: "DD/MM/YYYY H:mm:ss",
               returnFormat: "MM-DD-YYYY h:mm:ss",
               datepicker: {
-                allowedDates: (val) => {
+                allowedDates: (val: unknown) => {
                   return parseInt(adapter.toISO(val).split("-")[2], 10) % 2 === 0;
                 },
               },
               timepicker: {
-                allowedHours: (v) => v % 2,
-                allowedMinutes: (v) => v >= 10 && v <= 50,
-                allowedStep: (m) => m % 10 === 0,
+                allowedHours: (v: number) => v % 2,
+                allowedMinutes: (v: number) => v >= 10 && v <= 50,
+                allowedStep: (m: number) => m % 10 === 0,
               },
             },
           },

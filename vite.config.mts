@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
   let buildOptions: BuildEnvironmentOptions = {
     cssCodeSplit: false,
     lib: {
-      entry: path.resolve(import.meta.dirname, "src/plugins/dataforms.js"),
+      entry: path.resolve(import.meta.dirname, "src/plugins/dataforms.ts"),
       formats: ["es", "cjs"],
       name: "Dataforms 2",
       fileName: "dataforms",

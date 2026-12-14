@@ -1,15 +1,17 @@
-<script setup>
-  import { useConditionals } from "@/composables/useConditionals.js";
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { Column, DataformsPluginOptions, InputConfig, RowTheme } from "@/types";
+  import { useConditionals } from "@/composables/useConditionals";
   import { useInputFieldComponents } from "@/composables/useInputFieldComponents";
   import { normalizeString } from "@/utils/normalizeString";
 
-  const dataformsPluginOptions = inject("dataformsPluginOptions");
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
   const types = useInputFieldComponents();
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       required: true,
     },
     inputKey: {
@@ -17,7 +19,7 @@
       required: true,
     },
     items: {
-      type: Array,
+      type: Array as PropType<Column[]>,
       default: () => [],
     },
     formId: {
@@ -25,7 +27,7 @@
       required: true,
     },
     theme: {
-      type: String,
+      type: String as PropType<RowTheme>,
       required: true,
     },
     loading: {
@@ -36,7 +38,7 @@
 
   const { showOnConditions } = useConditionals(props.formId);
 
-  const fieldReturn = ref();
+  const fieldReturn = ref<unknown>();
 
   const hasLabelTitle = computed(() => {
     return props.theme === "Fluid" && label.value;

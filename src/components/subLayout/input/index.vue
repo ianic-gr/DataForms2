@@ -1,9 +1,13 @@
-<script setup>
-const cols = ref(null);
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { Column, RowTheme } from "@/types";
+import { columnFields } from "@/utils/columnFields";
+
+const cols = ref<Column[] | null>(null);
 
 const props = defineProps({
   items: {
-    type: Array,
+    type: Array as PropType<Column[]>,
     default: () => [],
   },
   formId: {
@@ -11,7 +15,7 @@ const props = defineProps({
     required: true,
   },
   theme: {
-    type: String,
+    type: String as PropType<RowTheme>,
     default: "Plain",
   },
   loading: {
@@ -21,16 +25,7 @@ const props = defineProps({
 });
 
 //Manipulates the column attributes (for now apply the underscore rules (_responsive))
-const parsedCol = (col) => {
-  const ret = {};
-
-  Object.keys(col).forEach((colField) => {
-    if (colField.startsWith("_")) return;
-    ret[colField] = col[colField];
-  });
-
-  return ret;
-};
+const parsedCol = columnFields;
 
 onMounted(() => {
   cols.value = props.items;

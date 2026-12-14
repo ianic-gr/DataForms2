@@ -1,14 +1,16 @@
-<script setup>
-import { useLeafValidation } from "@/composables/useLeafValidation.js";
-import { useSlotsPrepare } from "@/composables/useSlotsPrepare.js";
+<script setup lang="ts">
+import { useLeafValidation } from "@/composables/useLeafValidation";
+import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
+import type { PropType } from "vue";
+import type { AnyRecord, SubLayoutItem } from "@/types";
 
 const props = defineProps({
   items: {
-    type: Array,
+    type: Array as PropType<SubLayoutItem[]>,
     default: () => [],
   },
   options: {
-    type: Object,
+    type: Object as PropType<AnyRecord>,
     default: () => {},
   },
   id: {

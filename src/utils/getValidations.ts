@@ -1,11 +1,4 @@
-type Validation = any;
-
-interface ValidatableObject {
-  [key: string]: any;
-  validation?: Validation;
-  readOnly?: boolean;
-  _parentKey?: string;
-}
+import type { ValidatableObject, Validation } from "@/types";
 
 export function getValidations(
   obj: ValidatableObject | ValidatableObject[],

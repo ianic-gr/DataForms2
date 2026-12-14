@@ -1,15 +1,17 @@
 import { useDataformsStore } from "@/stores/dataFormsStore";
 import { useInputEvents } from "@/composables/useInputEvents";
+import type { WatchStopHandle } from "vue";
+import type { FieldTypeProps } from "@/types";
 
-export function useFieldType(props) {
+export function useFieldType(props: FieldTypeProps) {
   const { addField, updateField, getCurrentForm, addInput } = useDataformsStore();
   const { onChange } = useInputEvents(props);
 
-  const field = ref(props.options?.default ?? null);
+  const field = ref<any>(props.options?.default ?? null);
 
   const currentFormData = computed(() => getCurrentForm(props.formId));
 
-  const stops = [];
+  const stops: WatchStopHandle[] = [];
   let isUnmounted = false;
 
   const initializeField = () => {

@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
 
@@ -6,7 +8,7 @@
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -14,7 +16,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -22,7 +24,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -33,13 +35,13 @@
     initialValue: props.options.default,
   });
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<string>("return");
 
   // `return` holds a comma-separated list of file names
-  const fileNames = (v) => {
+  const fileNames = (v: unknown) => {
     if (v === null || v === undefined) return "";
     return (Array.isArray(v) ? v : [v])
-      .map((item) => item?.name ?? "")
+      .map((item: { name?: string } | null) => item?.name ?? "")
       .filter(Boolean)
       .join(", ");
   };
@@ -64,10 +66,10 @@
   <div>
     <v-file-input
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :error-messages="errorMessage"
       v-on="events"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">
         <slot :name="inputSlot.template" v-bind="slotProps" />

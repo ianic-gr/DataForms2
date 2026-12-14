@@ -1,0 +1,96 @@
+import type { configure } from "vee-validate";
+import type { AnyRecord } from "./common.js";
+import type { FormApi, FormFields } from "./api.js";
+import type { InputConfig } from "./input.js";
+
+/** vee-validate does not export its config interface, so derive it from `configure`. */
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type
+export interface VeeValidateConfig extends NonNullable<Parameters<typeof configure>[0]> {}
+
+/** Validation errors keyed by field name. */
+export type FormErrors = Record<string, string | string[] | undefined>;
+
+/** `v-model:validation`: external errors checked on submit. Any non-null entry fails validation. */
+export type ExternalValidation = Record<string, string | null>;
+
+/** The state of a mounted form, kept in the DataForms Pinia store. */
+export interface FormState {
+  id: string;
+  valid: boolean;
+  fields: FormFields;
+  inputs: Record<string, InputConfig>;
+  errors: FormErrors;
+  locale?: string;
+  locale_strings?: AnyRecord;
+  /** Values changed since the last successful submit. */
+  unsaved: boolean;
+}
+
+/** `options` prop of `<DataForm>`. */
+export interface DataFormOptions {
+  /** Include read-only fields in the submitted data. Default `true`. */
+  submitReadonlyFields?: boolean;
+  /** Warn before leaving the page when the form has unsaved changes. Default `true`. */
+  leaveAlertWhenDataChanges?: boolean;
+}
+
+/** The locales of the built-in validation messages. */
+export type DataFormLocale = "en" | "el" | "de" | "pt";
+
+export interface DataFormProps {
+  /** Unique form id. Also used in generated CSS classes. */
+  id: string;
+  /** The form definition. */
+  api: FormApi;
+  /** Default `"en"`. */
+  locale?: DataFormLocale | (string & {});
+  /** Stored with the form state for your own use. */
+  localeStrings?: AnyRecord;
+  options?: DataFormOptions;
+  /** Merged into vee-validate's `configure()`. */
+  veeValidateConfig?: VeeValidateConfig;
+}
+
+export interface DataFormEmits {
+  /** Submit started (after `beforeSubmit`). */
+  dataFormSubmit: [];
+  /** Validation passed and `submit.click` resolved. */
+  dataFormSubmitSuccess: [fields: FormFields];
+  /** Validation failed. */
+  dataFormSubmitFailed: [];
+  /** `submit.click` threw or rejected. */
+  dataFormSubmitWithErrors: [error: unknown];
+}
+
+/** Methods exposed on a `<DataForm>` template ref. */
+export interface DataFormExposed {
+  /**
+   * Run the submit flow. Resolves `true` when valid.
+   * `softSubmit` validates only; `forceSubmitSuccess` skips validation and calls `submit.click`.
+   */
+  submit: (softSubmit?: boolean, forceSubmitSuccess?: boolean) => Promise<boolean | undefined>;
+  /** Validate and show errors without calling `submit.click`. */
+  validateOnly: () => Promise<boolean | undefined>;
+  /** Disable all inputs and show the loading state on the submit button. */
+  setLoading: (value: boolean) => void;
+  /** Switch the open tab / accordion panel. */
+  changeLeaf: (leaf: number) => void;
+}
+
+/** Store payloads. */
+export interface AddFormPayload {
+  form_id: string;
+  locale?: string;
+  locale_strings?: AnyRecord;
+}
+
+export interface FormErrorsPayload {
+  formId: string;
+  errors: FormErrors;
+}
+
+export interface FieldPayload {
+  formId: string;
+  fieldName: string;
+  fieldValue: unknown;
+}

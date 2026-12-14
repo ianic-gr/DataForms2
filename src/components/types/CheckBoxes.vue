@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, OptionItem, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useOptionFieldType } from "@/composables/useOptionFieldType";
   import { useField } from "vee-validate";
@@ -8,7 +10,7 @@
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -16,7 +18,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -24,7 +26,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
     theme: {
@@ -41,17 +43,17 @@
 
   const { optionLabel, optionValue } = useOptionFieldType();
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<unknown>("return");
 
   const currentTheme = computed(() => props.options.theme ?? props.theme);
   const checkboxItems = computed(() => props.options.items || []);
 
-  const labelFor = (value) => {
-    const selected = checkboxItems.value.find((item) => deepEqual(optionValue(item), value));
+  const labelFor = (value: unknown) => {
+    const selected = checkboxItems.value.find((item: OptionItem) => deepEqual(optionValue(item), value));
     return selected ? optionLabel(selected) : value;
   };
 
-  const toReturnValue = (v) => (Array.isArray(v) ? v.map(labelFor) : labelFor(v));
+  const toReturnValue = (v: unknown) => (Array.isArray(v) ? v.map(labelFor) : labelFor(v));
 
   watch(
     fieldValue,
@@ -79,7 +81,7 @@
       v-for="(checkb, i) in checkboxItems"
       :key="i"
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :label="optionLabel(checkb)"
       :value="optionValue(checkb)"
       :error-messages="errorMessage"

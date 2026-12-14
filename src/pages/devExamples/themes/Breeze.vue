@@ -1,5 +1,6 @@
-<script setup>
-const api = {
+<script setup lang="ts">
+import type { FormApi } from "@/types";
+const api: FormApi = {
   rows: [
     {
       theme: "Breeze",
@@ -54,14 +55,6 @@ const api = {
       rounded: true,
       color: "primary",
       prependIcon: "mdi-heart",
-    },
-    icon: {
-      symbol: "mdi-heart",
-      options: {
-        small: true,
-        color: "red",
-        class: "mr-2",
-      },
     },
     click(data) {
       console.log("data: ", data);

@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, OptionItem, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useOptionFieldType } from "@/composables/useOptionFieldType";
   import { useField } from "vee-validate";
@@ -8,7 +10,7 @@
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -16,7 +18,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -24,7 +26,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -37,7 +39,7 @@
 
   const { optionLabel, optionValue } = useOptionFieldType();
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<unknown>("return");
 
   const radioItems = computed(() => props.options.list || props.options.items || []);
 
@@ -46,7 +48,7 @@
     (v) => {
       if (v === null) return;
 
-      const selected = radioItems.value.find((item) => deepEqual(optionValue(item), v));
+      const selected = radioItems.value.find((item: OptionItem) => deepEqual(optionValue(item), v));
       const returnValue = selected ? optionLabel(selected) : v;
 
       if (deepEqual(v, fieldModel.value) && deepEqual(returnValue, fieldReturn.value)) return;
@@ -60,7 +62,7 @@
 
 <template>
   <div>
-    <v-radio-group v-model="fieldValue" v-bind="{ ...$attrs, ...options }" :error-messages="errorMessage">
+    <v-radio-group v-model="fieldValue" v-bind="{ ...$attrs, ...(options as AnyRecord) }" :error-messages="errorMessage">
       <v-radio v-for="(radio, i) in radioItems" :key="i" :label="optionLabel(radio)" :value="optionValue(radio)" />
     </v-radio-group>
   </div>

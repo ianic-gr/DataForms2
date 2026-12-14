@@ -1,4 +1,4 @@
-import { defineAsyncComponent } from "vue";
+import { defineAsyncComponent, type Component } from "vue";
 import autocomplete from "@/components/types/Autocomplete.vue";
 import selects from "@/components/types/Selects.vue";
 import textField from "@/components/types/TextField.vue";
@@ -20,6 +20,6 @@ const inputFieldComponents = {
   switchButton: defineAsyncComponent(() => import("@/components/types/Switch.vue")),
   textArea: defineAsyncComponent(() => import("@/components/types/TextArea.vue")),
   textField,
-} as Record<string, any>;
+} as Record<string, Component>;
 
 export const useInputFieldComponents = () => inputFieldComponents;

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
   import { storeToRefs } from "pinia";
   import { useSideMenuStore } from "@/stores/sideMenuStore";
   import { useTheme } from "vuetify";
@@ -16,9 +16,9 @@
     { title: "Diagrams", to: "/diagrams" },
   ];
 
-  function toggleTheme(e) {
+  function toggleTheme(e: MouseEvent) {
     // passing target element will make it work for both clicks and keyboard interactions
-    theme.setTransitionOrigin(e.target);
+    theme.setTransitionOrigin(e.target as HTMLElement);
     theme.toggle();
   }
 

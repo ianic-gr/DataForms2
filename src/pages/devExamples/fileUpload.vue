@@ -1,4 +1,5 @@
-<script setup>
+<script setup lang="ts">
+import type { FormApi } from "@/types";
   const multiplePreview = ref([
     {
       id: 14,
@@ -14,7 +15,7 @@
     },
   ]);
 
-  const api = computed(() => ({
+  const api = computed((): FormApi => ({
     rows: [
       {
         title: "Multiple File Upload",

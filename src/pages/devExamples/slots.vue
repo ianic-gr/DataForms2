@@ -1,14 +1,15 @@
-<script setup>
+<script setup lang="ts">
+import type { FormApi } from "@/types";
 const result = ref(null);
 const binder = ref({
   name: "",
   surname: "",
   phone: "",
 });
-const validation = ref({});
+const validation = ref<Record<string, string | null>>({});
 const customInvalid = ref(true);
 
-const api = ref({
+const api = ref<FormApi>({
   rows: [
     { slots: ["Binding"] },
     {

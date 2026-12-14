@@ -1,23 +1,20 @@
 <script setup lang="ts">
   import { computed, ref } from "vue";
+  import type { DataformsPluginOptions, FileUploadToolbarProps, GalleryFile, UploadedFile } from "@/types";
 
-  const dataformsPluginOptions = inject<Record<string, any>>("dataformsPluginOptions");
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
-  interface Props {
-    previewFiles: Record<string, any>[];
-    errors: any;
-  }
-  const props = defineProps<Props>();
+  const props = defineProps<FileUploadToolbarProps>();
 
-  const emit = defineEmits(["deleteFiles"]);
+  const emit = defineEmits<{ deleteFiles: [files: GalleryFile[]] }>();
 
-  const uploadedFiles = defineModel<Record<string, any>[]>("uploadedFiles", {
+  const uploadedFiles = defineModel<UploadedFile[]>("uploadedFiles", {
     required: true,
   });
 
   const loading = ref(false);
   const selectAllStatus = ref(false);
-  const selected = ref<Record<string, any>[]>([]);
+  const selected = ref<GalleryFile[]>([]);
 
   const imageList = computed(() => {
     return [...props.previewFiles, ...uploadedFiles.value];

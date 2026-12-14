@@ -1,11 +1,14 @@
-<script setup>
+<script setup lang="ts">
+  import type { PropType } from "vue";
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import moment from "moment";
+  import type { MomentInput } from "moment";
   import { useField } from "vee-validate";
   import { useDateTimeFieldType } from "@/composables/useDateTimeFieldType";
 
   const props = defineProps({
     input: {
-      type: Object,
+      type: Object as PropType<InputConfig>,
       default: () => ({}),
     },
     inputKey: {
@@ -13,7 +16,7 @@
       default: "",
     },
     options: {
-      type: Object,
+      type: Object as PropType<InputOptions>,
       default: () => ({}),
     },
     formId: {
@@ -21,7 +24,7 @@
       type: String,
     },
     events: {
-      type: Object,
+      type: Object as PropType<InputEvents>,
       default: () => ({}),
     },
   });
@@ -32,12 +35,12 @@
 
   const { field, date, formattedDate, dateFormat, displayFormat } = useDateTimeFieldType(props);
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<string>("return");
 
   const inputFormat = computed(() => dateFormat.value.toLowerCase());
 
-  const formatDisplay = (value) => {
-    const parsed = moment(value, dateFormat.value);
+  const formatDisplay = (value: unknown) => {
+    const parsed = moment(value as MomentInput, dateFormat.value);
     return parsed.isValid() ? parsed.format(displayFormat.value) : "";
   };
 
@@ -61,7 +64,7 @@
   <div>
     <v-date-input
       v-model="date"
-      v-bind="{ ...options?.datepicker, ...options }"
+      v-bind="{ ...options?.datepicker, ...(options as AnyRecord) }"
       :display-format="formatDisplay"
       :input-format="inputFormat"
       :error-messages="errorMessage"

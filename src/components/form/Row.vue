@@ -1,7 +1,9 @@
-<script setup>
+<script setup lang="ts">
   import { isObject } from "@vuetify/v0/utilities";
-  import { useSlotsPrepare } from "@/composables/useSlotsPrepare.js";
-  import { useConditionals } from "@/composables/useConditionals.js";
+  import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
+  import { useConditionals } from "@/composables/useConditionals";
+  import type { Component, PropType } from "vue";
+  import type { FormRow, RowSet } from "@/types";
 
   const Plain = defineAsyncComponent(() => import("@/components/theme/Plain.vue"));
   const Fluid = defineAsyncComponent(() => import("@/components/theme/Fluid.vue"));
@@ -10,7 +12,7 @@
 
   const props = defineProps({
     row: {
-      type: Object,
+      type: Object as PropType<FormRow>,
       required: true,
     },
     id: {
@@ -26,7 +28,7 @@
   const { slots, subLayoutSlots } = useSlotsPrepare();
   const { showOnConditions } = useConditionals(props.id);
 
-  const themes = {
+  const themes: Record<string, Component> = {
     Plain,
     Fluid,
     Breeze,
@@ -34,10 +36,10 @@
   };
 
   const themeTitle = computed(() => {
-    return props.row.theme !== "Fluid" && props.row?.title?.length;
+    return props.row.theme !== "Fluid" && typeof props.row?.title === "string" && props.row.title.length;
   });
 
-  const rowInput = computed(() => {
+  const rowInput = computed((): RowSet[] | Record<"input", RowSet> => {
     if (!props.row.input?.length) return [];
     if (!("set" in props.row.input[0])) {
       return {
@@ -45,13 +47,13 @@
           title: props.row.title,
           theme: props.row.theme,
           themeComp: props.row.theme ? themes[props.row.theme] : themes["Plain"],
-          set: props.row.input,
+          set: props.row.input as RowSet["set"],
           options: props.row.options,
         },
       };
     }
 
-    return props.row.input;
+    return props.row.input as RowSet[];
   });
 </script>
 

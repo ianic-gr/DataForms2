@@ -1,7 +1,10 @@
-<script setup>
+<script setup lang="ts">
+import type { PropType } from "vue";
+import type { Column } from "@/types";
+
 const props = defineProps({
   items: {
-    type: Array,
+    type: Array as PropType<Column[]>,
     default: () => [],
   },
   formId: {

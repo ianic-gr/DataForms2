@@ -1,6 +1,9 @@
+import type { AnyRecord, Column, InputSlot, RowSet, SlotSource, SubLayoutItem } from "@/types";
+import { columnFields } from "@/utils/columnFields";
+
 export function useSlotsPrepare() {
-  const getApiSlots = (api) => {
-    const items = [];
+  const getApiSlots = (api: SlotSource | undefined): InputSlot[] => {
+    const items: Array<Column | RowSet> = [];
 
     if (api && api.tabs && api.tabs.items) {
       api.tabs.items.forEach((item) => {
@@ -14,7 +17,7 @@ export function useSlotsPrepare() {
 
     if (api && api.accordion && api.accordion.items) {
       api.accordion.items.forEach((item) => {
-        items.push(...(item && item.input));
+        items.push(...(item?.input ?? []));
 
         item.inputGroups?.forEach((inputGroup) => {
           items.push(...(inputGroup?.input ?? []));
@@ -35,15 +38,15 @@ export function useSlotsPrepare() {
     return [
       ...new Set(
         Object.values(items)
-          .flatMap((item) => {
+          .flatMap((item): AnyRecord[] => {
             if (item instanceof Array) {
               return item.flatMap((innerItem) => Object.values(innerItem));
             } else {
               return Object.values(item);
             }
           })
-          .flatMap((obj) => {
-            if (obj.hasOwnProperty("itemSlots")) {
+          .flatMap((obj): InputSlot[] => {
+            if (Object.prototype.hasOwnProperty.call(obj, "itemSlots")) {
               return obj.itemSlots;
             } else {
               return [];
@@ -52,8 +55,8 @@ export function useSlotsPrepare() {
       ),
     ];
   };
-  const subLayoutSlots = (row) => {
-    const subLayoutSlots = [];
+  const subLayoutSlots = (row: SubLayoutItem[]): InputSlot[] => {
+    const subLayoutSlots: InputSlot[] = [];
 
     row.forEach((col) => {
       subLayoutSlots.push(...getApiSlots(col));
@@ -62,14 +65,14 @@ export function useSlotsPrepare() {
     return subLayoutSlots;
   };
 
-  const slots = (inputs) => {
-    const slots = [];
+  const slots = (inputs: Column[] | undefined): InputSlot[] => {
+    const slots: InputSlot[] = [];
 
     if (inputs && inputs.length) {
       inputs.map((col) =>
-        Object.values(col)
+        Object.values(columnFields(col))
           .filter((input) => input.itemSlots)
-          .forEach((input) => slots.push(...input.itemSlots))
+          .forEach((input) => slots.push(...input.itemSlots!))
       );
     }
     return slots;

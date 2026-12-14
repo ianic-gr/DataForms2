@@ -1,14 +1,11 @@
 <script setup lang="ts">
+  import type { DataformsPluginOptions, FileUploadGalleryProps, GalleryFile } from "@/types";
   import { useI18n } from "vue-i18n";
 
-  const dataformsPluginOptions = inject<Record<string, any>>("dataformsPluginOptions");
-  interface Props {
-    images: Record<string, any>[];
-    uploadedFiles: Record<string, any>[];
-  }
-  defineProps<Props>();
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
+  defineProps<FileUploadGalleryProps>();
 
-  const selected = defineModel<(Record<string, any> | Blob)[]>("selected", {
+  const selected = defineModel<GalleryFile[]>("selected", {
     required: true,
   });
 

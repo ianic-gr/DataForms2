@@ -1,14 +1,17 @@
-<script setup>
-import { useSlotsPrepare } from "@/composables/useSlotsPrepare.js";
+<script setup lang="ts">
+import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
+import type { PropType } from "vue";
+import type { AnyRecord, SubLayoutItem } from "@/types";
+
 const { slots } = useSlotsPrepare();
 
 const props = defineProps({
   item: {
-    type: [Array, Object],
+    type: [Array, Object] as PropType<SubLayoutItem>,
     required: true,
   },
   options: {
-    type: Object,
+    type: Object as PropType<AnyRecord>,
     default: () => {},
   },
   id: {

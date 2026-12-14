@@ -1,15 +1,17 @@
-<script setup>
+<script setup lang="ts">
 import defu from "defu";
-import { useLeafValidation } from "@/composables/useLeafValidation.js";
-import { useSlotsPrepare } from "@/composables/useSlotsPrepare.js";
+import { useLeafValidation } from "@/composables/useLeafValidation";
+import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
+import type { PropType } from "vue";
+import type { TabsOptions, SubLayoutItem } from "@/types";
 
 const props = defineProps({
   items: {
-    type: Array,
+    type: Array as PropType<SubLayoutItem[]>,
     default: () => [],
   },
   options: {
-    type: Object,
+    type: Object as PropType<TabsOptions>,
     default: () => {},
   },
   id: {
@@ -25,7 +27,7 @@ const tabsOptions = computed(() => {
   return defu(
     {
       header: null,
-    },
+    } as TabsOptions,
     props.options
   );
 });

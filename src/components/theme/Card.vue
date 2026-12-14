@@ -6,14 +6,17 @@
   </v-card>
 </template>
 
-<script>
-export default {
+<script lang="ts">
+import { defineComponent, type PropType } from "vue";
+import type { FormRow, RowSet } from "@/types";
+
+export default defineComponent({
   name: "ThemeCard",
   props: {
     row: {
-      type: Object,
+      type: Object as PropType<RowSet | FormRow>,
       default: () => {},
     },
   },
-};
+});
 </script>
