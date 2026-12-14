@@ -6,6 +6,7 @@
  */
 export type * from "./common.js";
 export type * from "./input.js";
+export type * from "./fields.js";
 export type * from "./api.js";
 export type * from "./form.js";
 export type * from "./events.js";

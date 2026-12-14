@@ -38,125 +38,6 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/devExamples/': RouteRecordInfo<
-      '/devExamples/',
-      '/devExamples',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/accordion': RouteRecordInfo<
-      '/devExamples/accordion',
-      '/devExamples/accordion',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/checks-radios': RouteRecordInfo<
-      '/devExamples/checks-radios',
-      '/devExamples/checks-radios',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/conditionals': RouteRecordInfo<
-      '/devExamples/conditionals',
-      '/devExamples/conditionals',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/contactForm': RouteRecordInfo<
-      '/devExamples/contactForm',
-      '/devExamples/contactForm',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/datepickers': RouteRecordInfo<
-      '/devExamples/datepickers',
-      '/devExamples/datepickers',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/dynamicComponents': RouteRecordInfo<
-      '/devExamples/dynamicComponents',
-      '/devExamples/dynamicComponents',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/epic': RouteRecordInfo<
-      '/devExamples/epic',
-      '/devExamples/epic',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/fileInput': RouteRecordInfo<
-      '/devExamples/fileInput',
-      '/devExamples/fileInput',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/fileUpload': RouteRecordInfo<
-      '/devExamples/fileUpload',
-      '/devExamples/fileUpload',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/numberInput': RouteRecordInfo<
-      '/devExamples/numberInput',
-      '/devExamples/numberInput',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/password': RouteRecordInfo<
-      '/devExamples/password',
-      '/devExamples/password',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/readonly': RouteRecordInfo<
-      '/devExamples/readonly',
-      '/devExamples/readonly',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/slots': RouteRecordInfo<
-      '/devExamples/slots',
-      '/devExamples/slots',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/tabs': RouteRecordInfo<
-      '/devExamples/tabs',
-      '/devExamples/tabs',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/themes/Breeze': RouteRecordInfo<
-      '/devExamples/themes/Breeze',
-      '/devExamples/themes/Breeze',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/devExamples/themes/Fluid': RouteRecordInfo<
-      '/devExamples/themes/Fluid',
-      '/devExamples/themes/Fluid',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
     '/diagrams': RouteRecordInfo<
       '/diagrams',
       '/diagrams',
@@ -227,6 +108,13 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    '/examples/fileUpload': RouteRecordInfo<
+      '/examples/fileUpload',
+      '/examples/fileUpload',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     '/examples/numberInput': RouteRecordInfo<
       '/examples/numberInput',
       '/examples/numberInput',
@@ -237,6 +125,13 @@ declare module 'vue-router/auto-routes' {
     '/examples/password': RouteRecordInfo<
       '/examples/password',
       '/examples/password',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/examples/readonly': RouteRecordInfo<
+      '/examples/readonly',
+      '/examples/readonly',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -285,142 +180,6 @@ declare module 'vue-router/auto-routes' {
     'src/pages/index.vue': {
       routes:
         | '/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/index.vue': {
-      routes:
-        | '/devExamples/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/accordion.vue': {
-      routes:
-        | '/devExamples/accordion'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/checks-radios.vue': {
-      routes:
-        | '/devExamples/checks-radios'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/conditionals.vue': {
-      routes:
-        | '/devExamples/conditionals'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/contactForm.vue': {
-      routes:
-        | '/devExamples/contactForm'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/datepickers.vue': {
-      routes:
-        | '/devExamples/datepickers'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/dynamicComponents.vue': {
-      routes:
-        | '/devExamples/dynamicComponents'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/epic.vue': {
-      routes:
-        | '/devExamples/epic'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/fileInput.vue': {
-      routes:
-        | '/devExamples/fileInput'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/fileUpload.vue': {
-      routes:
-        | '/devExamples/fileUpload'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/numberInput.vue': {
-      routes:
-        | '/devExamples/numberInput'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/password.vue': {
-      routes:
-        | '/devExamples/password'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/readonly.vue': {
-      routes:
-        | '/devExamples/readonly'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/slots.vue': {
-      routes:
-        | '/devExamples/slots'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/tabs.vue': {
-      routes:
-        | '/devExamples/tabs'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/themes/Breeze.vue': {
-      routes:
-        | '/devExamples/themes/Breeze'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/devExamples/themes/Fluid.vue': {
-      routes:
-        | '/devExamples/themes/Fluid'
       views:
         | never
       pathParamNames:
@@ -506,6 +265,14 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'src/pages/examples/fileUpload.vue': {
+      routes:
+        | '/examples/fileUpload'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/examples/numberInput.vue': {
       routes:
         | '/examples/numberInput'
@@ -517,6 +284,14 @@ declare module 'vue-router/auto-routes' {
     'src/pages/examples/password.vue': {
       routes:
         | '/examples/password'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/examples/readonly.vue': {
+      routes:
+        | '/examples/readonly'
       views:
         | never
       pathParamNames:

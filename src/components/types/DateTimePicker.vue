@@ -116,7 +116,7 @@
                 />
               </v-tabs-window-item>
               <v-tabs-window-item value="time">
-                <v-time-picker v-model="time" width="auto" />
+                <v-time-picker v-model="time" v-bind="options?.timepicker" width="auto" />
               </v-tabs-window-item>
             </v-tabs-window>
           </v-card-text>

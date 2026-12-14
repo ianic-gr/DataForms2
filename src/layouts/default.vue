@@ -8,8 +8,6 @@
 
   const { menu } = storeToRefs(sideMenuStore);
 
-  const inProduction = ref(false);
-
   const links = [
     { title: "Docs", to: "/" },
     { title: "Examples", to: "/examples" },
@@ -23,8 +21,7 @@
   }
 
   onMounted(() => {
-    inProduction.value = import.meta.env.PROD;
-    const exampleFolder = inProduction.value ? "examples" : "devExamples";
+    const exampleFolder = "examples";
 
     menu.value = [
       {

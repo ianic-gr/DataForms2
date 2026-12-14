@@ -59,7 +59,6 @@
   "dependencies": {
     "@babel/runtime": "^8.1.7",
     "@mdi/font": "^7.4.47",
-    "@stackblitz/sdk": "^1.11.1",
     "@uivjs/vue-markdown-preview": "^1.0.5",
     "@vee-validate/i18n": "^4.15.1",
     "@vee-validate/rules": "^4.15.1",

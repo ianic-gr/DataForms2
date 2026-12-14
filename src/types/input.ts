@@ -1,6 +1,7 @@
 import type { Component } from "vue";
 import type { AnyRecord } from "./common.js";
 import type { GalleryFile } from "./fileUpload.js";
+import type { FieldColumn } from "./fields.js";
 
 /** The built-in field types. Matching is case-insensitive, so `"FileInput"` works too. */
 export type FieldType =
@@ -99,7 +100,10 @@ export interface InputOptions {
   [prop: string]: any;
 }
 
-/** A field definition. */
+/**
+ * The runtime view of a field definition, as the field components read it.
+ * To write field definitions, use `FieldDefinition`, which types `options` per field type.
+ */
 export interface InputConfig {
   /** Default `"textField"`. */
   type?: FieldType | (string & {});
@@ -148,12 +152,8 @@ export interface ResponsiveProps {
   [prop: string]: number | string | boolean | undefined;
 }
 
-/**
- * A column: fields keyed by name. Keys starting with `_` are settings, not fields:
- * `_responsive` holds `v-col` breakpoint props.
- * (TypeScript cannot express "every key but `_responsive`", hence the union.)
- */
-export type Column = Record<string, InputConfig | ResponsiveProps> & { _responsive?: ResponsiveProps };
+/** An untyped column, as the components receive it. See `FieldColumn` for the authoring type. */
+export type Column = FieldColumn;
 
 /** Props shared by every field type component (components/types/*). */
 export interface FieldTypeProps {

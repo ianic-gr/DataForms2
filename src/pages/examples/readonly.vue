@@ -1,22 +1,33 @@
 <script setup lang="ts">
 import type { FormApi } from "@/types";
-const api: FormApi = {
+
+interface ProfileDto {
+  name: string;
+  email: string;
+  surname: string;
+  phone: string;
+}
+const api: FormApi<ProfileDto> = {
   rows: [
     {
-      theme: "Breeze",
-      title: "Contact Form",
       input: [
         {
           name: {
+            readOnly: true,
             options: {
+              default: "Support",
               label: "First name",
+              prependIcon: "mdi-account",
+              "persistent-hint": true,
             },
             validation: "required",
           },
           email: {
+            readOnly: true,
             options: {
               default: "support@ianic.gr",
               label: "Email",
+              prependIcon: "mdi-mail",
             },
             validation: "required|min:4|max:24|email",
             tooltip: {
@@ -31,13 +42,19 @@ const api: FormApi = {
         },
         {
           surname: {
+            readOnly: true,
             options: {
               label: "Last name",
+              default: "Ianic",
+              prependIcon: "mdi-account",
             },
           },
           phone: {
+            readOnly: true,
             options: {
               label: "Phone",
+              default: "0123456789",
+              prependIcon: "mdi-phone",
             },
             validation: "required",
           },
@@ -51,10 +68,8 @@ const api: FormApi = {
   ],
   submit: {
     options: {
-      text: "Message",
-      rounded: true,
+      text: "Save",
       color: "primary",
-      prependIcon: "mdi-heart",
     },
     click(data) {
       console.log("data: ", data);
@@ -64,5 +79,9 @@ const api: FormApi = {
 </script>
 
 <template>
-  <DataForm id="contact-form" :api="api" />
+  <p>
+    To show the Budget 💸 field, we should provide the name with <b>Bob</b>, or
+    <b>John</b>, if the name is bob we need to provide the deadline with <b>Now!</b> value
+  </p>
+  <dataForm id="readonly" :api="api" :options="{ submitReadonlyFields: false }" />
 </template>

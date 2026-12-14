@@ -754,7 +754,7 @@ npm run dev          # demo app with all examples at http://localhost:3000
 
 | Script                | Description                                                                |
 | --------------------- | -------------------------------------------------------------------------- |
-| `npm run dev`         | Start the demo/playground (`src/pages/examples`, `src/pages/devExamples`). |
+| `npm run dev`         | Start the demo/playground (`src/pages/examples`). |
 | `npm run build`       | Type-check and build the library into `dist/` (ESM + CJS + CSS).           |
 | `npm run build:pages` | Build the demo site for GitHub Pages.                                      |
 | `npm run deploy`      | Publish `dist/` to the `gh-pages` branch.                                  |

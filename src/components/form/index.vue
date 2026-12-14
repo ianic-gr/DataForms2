@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends FormFields = FormFields">
   import { ref, onMounted, watch, provide, onBeforeUnmount, nextTick, computed } from "vue";
   import { useDataformsStore } from "@/stores/dataFormsStore";
   import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
@@ -14,24 +14,27 @@
     ExternalValidation,
     FormErrors,
     FormFields,
+    FormRow,
     FormState,
   } from "@/types";
   import { defu } from "defu";
   import { useI18n } from "vue-i18n";
 
-  const binder = defineModel<FormFields>("binder", { default: () => ({}) });
-  const validation = defineModel<ExternalValidation>("validation", {
+  // `T` is the form's DTO, inferred from `api` (e.g. `FormApi<ContactDto>`).
+  // The binder may start partial (e.g. `{}`); after mount it holds every field.
+  const binder = defineModel<Partial<T>>("binder", { default: () => ({}) });
+  const validation = defineModel<ExternalValidation<T>>("validation", {
     default: () => ({}),
   });
 
-  const props = withDefaults(defineProps<DataFormProps>(), {
+  const props = withDefaults(defineProps<DataFormProps<T>>(), {
     locale: "en",
     localeStrings: () => ({}),
     options: () => ({}),
     veeValidateConfig: () => ({}),
   });
 
-  const emit = defineEmits<DataFormEmits>();
+  const emit = defineEmits<DataFormEmits<T>>();
 
   const { t } = useI18n();
 
@@ -82,6 +85,9 @@
   });
 
   // The form is registered in the store in onMounted, before any of the code below reads it.
+  // The row components render any DTO, so they work on untyped rows.
+  const rows = computed(() => props.api.rows as FormRow[]);
+
   const theForm = computed(() => getCurrentForm(props.id) as FormState);
   const formOptions = computed(() => {
     const defaultOptions = {
@@ -136,7 +142,7 @@
     makeFormInvalid(props.id);
 
     if (props.api.submit?.beforeSubmit) {
-      await props.api.submit.beforeSubmit(theForm.value.fields);
+      await props.api.submit.beforeSubmit(theForm.value.fields as T);
     }
 
     setFormErrors({
@@ -199,11 +205,11 @@
 
     try {
       if (props.api.submit) {
-        await props.api.submit.click(fields);
+        await props.api.submit.click(fields as T);
       }
 
       document.dispatchEvent(submitSuccessEvent);
-      emit("dataFormSubmitSuccess", fields);
+      emit("dataFormSubmitSuccess", fields as T);
 
       theForm.unsaved = false;
     } catch (error) {
@@ -281,7 +287,7 @@
     await nextTick();
 
     theForm.value.fields = defu(binder.value, theForm.value.fields);
-    binder.value = theForm.value.fields;
+    binder.value = theForm.value.fields as T;
 
     loadLocale(props.locale);
     window.addEventListener("beforeunload", leaveAlertWhenDataChanges);
@@ -310,7 +316,7 @@
 <template>
   <v-form ref="vFormRef" @submit.prevent="submit()">
     <transition-group name="form">
-      <FormRow v-for="(row, i) in api.rows" :id="id" :key="i" :row="row" :loading="loading">
+      <FormRow v-for="(row, i) in rows" :id="id" :key="i" :row="row" :loading="loading">
         <template
           v-for="(inputSlot, inputSlotKey) in getApiSlots(row)"
           :key="inputSlotKey"

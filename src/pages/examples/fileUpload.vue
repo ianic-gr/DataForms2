@@ -1,5 +1,10 @@
 <script setup lang="ts">
 import type { FormApi } from "@/types";
+
+interface UploadsDto {
+  multipleFile: File[];
+  singleFile: File | null;
+}
   const multiplePreview = ref([
     {
       id: 14,
@@ -15,7 +20,7 @@ import type { FormApi } from "@/types";
     },
   ]);
 
-  const api = computed((): FormApi => ({
+  const api = computed((): FormApi<UploadsDto> => ({
     rows: [
       {
         title: "Multiple File Upload",

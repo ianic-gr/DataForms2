@@ -1,11 +1,64 @@
+<script setup lang="ts">
+import type { FormApi } from "@/types";
+
+interface AttachmentsDto {
+  multipleFile: File[];
+  singleFile: File | null;
+}
+const api: FormApi<AttachmentsDto> = {
+  rows: [
+    {
+      title: "Multiple File Input",
+      input: [
+        {
+          multipleFile: {
+            type: "FileInput",
+            options: {
+              label: "Files",
+              prependIcon: "mdi-file",
+              multiple: true,
+            },
+            validation: {
+              mimes: "image/*",
+            },
+            events: {
+              onDelete: (item: unknown) => {
+                console.log(item);
+              },
+            },
+          },
+        },
+      ],
+    },
+    {
+      title: "Single File Input",
+      input: [
+        {
+          singleFile: {
+            type: "FileInput",
+            options: {
+              label: "File",
+              prependIcon: "mdi-file",
+            },
+          },
+        },
+      ],
+    },
+  ],
+  submit: {
+    options: {
+      text: "Upload",
+      color: "primary",
+      rounded: true,
+      prependIcon: "mdi-upload",
+    },
+    click(data) {
+      console.log("data: ", data);
+    },
+  },
+};
+</script>
+
 <template>
-  <h1 class="mb-3">
-    File Input
-  </h1>
-  <iframe
-    class="w-100 rounded-lg"
-    style="height: 70vh"
-    src="https://stackblitz.com/edit/dataforms2-fileinput?embed=1&file=app.vue&hideExplorer=1&hideNavigation=1"
-    frameborder="0"
-  />
+  <DataForm id="fileInput-form" :api="api" />
 </template>

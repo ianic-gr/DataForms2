@@ -1,6 +1,7 @@
 import type { configure } from "vee-validate";
 import type { AnyRecord } from "./common.js";
-import type { FormApi, FormFields } from "./api.js";
+import type { FormApi } from "./api.js";
+import type { FormFields } from "./fields.js";
 import type { InputConfig } from "./input.js";
 
 /** vee-validate does not export its config interface, so derive it from `configure`. */
@@ -11,7 +12,7 @@ export interface VeeValidateConfig extends NonNullable<Parameters<typeof configu
 export type FormErrors = Record<string, string | string[] | undefined>;
 
 /** `v-model:validation`: external errors checked on submit. Any non-null entry fails validation. */
-export type ExternalValidation = Record<string, string | null>;
+export type ExternalValidation<T = FormFields> = Partial<Record<Extract<keyof T, string>, string | null>>;
 
 /** The state of a mounted form, kept in the DataForms Pinia store. */
 export interface FormState {
@@ -37,11 +38,12 @@ export interface DataFormOptions {
 /** The locales of the built-in validation messages. */
 export type DataFormLocale = "en" | "el" | "de" | "pt";
 
-export interface DataFormProps {
+/** `<DataForm>` props. `T` is the form's DTO. */
+export interface DataFormProps<T = FormFields> {
   /** Unique form id. Also used in generated CSS classes. */
   id: string;
   /** The form definition. */
-  api: FormApi;
+  api: FormApi<T>;
   /** Default `"en"`. */
   locale?: DataFormLocale | (string & {});
   /** Stored with the form state for your own use. */
@@ -51,11 +53,11 @@ export interface DataFormProps {
   veeValidateConfig?: VeeValidateConfig;
 }
 
-export interface DataFormEmits {
+export interface DataFormEmits<T = FormFields> {
   /** Submit started (after `beforeSubmit`). */
   dataFormSubmit: [];
   /** Validation passed and `submit.click` resolved. */
-  dataFormSubmitSuccess: [fields: FormFields];
+  dataFormSubmitSuccess: [fields: T];
   /** Validation failed. */
   dataFormSubmitFailed: [];
   /** `submit.click` threw or rejected. */

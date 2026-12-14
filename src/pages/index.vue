@@ -60,119 +60,126 @@ export default {
 
 Here’s a simple example of how to use the \`DataForm\` component with a contact form:
 
-\`\`\`js
-const api: FormApi = {
-  rows: [
-    {
-      input: [
-        {
-          name: {
-            options: {
-              label: "First name",
-              prependIcon: "mdi-account",
-              "persistent-hint": true,
-              clearable: true,
+\`\`\`vue
+<script setup lang="ts">
+  import type { FormApi } from "@ianicdev/dataforms2";
+
+  // Optional: the form's DTO. Field names, default values and the submitted data are checked against it.
+  interface ContactDto {
+    name: string;
+    email: string;
+    surname: string;
+    phone: string;
+    deadline: "normal_client" | "now" | "yesterday";
+    comments: string;
+  }
+
+  const api: FormApi<ContactDto> = {
+    rows: [
+      {
+        input: [
+          {
+            name: {
+              options: {
+                label: "First name",
+                prependIcon: "mdi-account",
+                "persistent-hint": true,
+                clearable: true,
+              },
+              validation: "required",
             },
-            validation: "required",
-          },
-          email: {
-            options: {
-              default: "support@ianic.gr",
-              label: "Email",
-              prependIcon: "mdi-mail",
+            email: {
+              options: {
+                default: "support@ianic.gr",
+                label: "Email",
+                prependIcon: "mdi-mail",
+              },
+              validation: "required|min:4|max:24|email",
+              tooltip: {
+                location: "bottom",
+                text: "lorem ipsun",
+              },
             },
-            validation: "required|min:4|max:24|email",
-            tooltip: {
-              position: "bottom",
-              text: "lorem ipsun",
-            },
-          },
-          _responsive: {
-            sm: 12,
-            md: 6,
-          },
-        },
-        {
-          surname: {
-            options: {
-              label: "Last name",
-              prependIcon: "mdi-account",
+            _responsive: {
+              sm: 12,
+              md: 6,
             },
           },
-          phone: {
-            options: {
-              label: "Phone",
-              prependIcon: "mdi-phone",
+          {
+            surname: {
+              options: {
+                label: "Last name",
+                prependIcon: "mdi-account",
+              },
             },
-            validation: "required",
-          },
-          _responsive: {
-            sm: 12,
-            md: 6,
-          },
-        },
-      ],
-    },
-    {
-      input: [
-        {
-          deadline: {
-            type: "selects",
-            options: {
-              label: "When do you need this project?",
-              items: [
-                {
-                  text: "In 1 - 2 Months",
-                  value: "normal_client",
-                },
-                {
-                  text: "Now!",
-                  value: "now",
-                },
-                {
-                  text: "Yesterday!!!",
-                  value: "yesterday",
-                },
-              ],
+            phone: {
+              options: {
+                label: "Phone",
+                prependIcon: "mdi-phone",
+              },
+              validation: "required",
             },
-            validation: "required",
-          },
-        },
-      ],
-    },
-    {
-      input: [
-        {
-          comments: {
-            type: "textArea",
-            options: {
-              label: "Tell us your thoughts",
+            _responsive: {
+              sm: 12,
+              md: 6,
             },
-            validation: "required",
           },
-        },
-      ],
-    },
-  ],
-  submit: {
-    title: "Message",
-    color: "primary",
-    options: {
-      rounded: true,
-    },
-    icon: {
-      symbol: "mdi-heart",
+        ],
+      },
+      {
+        input: [
+          {
+            deadline: {
+              type: "selects",
+              options: {
+                label: "When do you need this project?",
+                items: [
+                  {
+                    text: "In 1 - 2 Months",
+                    value: "normal_client",
+                  },
+                  {
+                    text: "Now!",
+                    value: "now",
+                  },
+                  {
+                    text: "Yesterday!!!",
+                    value: "yesterday",
+                  },
+                ],
+              },
+              validation: "required",
+            },
+          },
+        ],
+      },
+      {
+        input: [
+          {
+            comments: {
+              type: "textArea",
+              options: {
+                label: "Tell us your thoughts",
+              },
+              validation: "required",
+            },
+          },
+        ],
+      },
+    ],
+    submit: {
       options: {
-        small: true,
-        color: "red",
-        class: "mr-2",
+        text: "Message",
+        color: "primary",
+        rounded: true,
+        prependIcon: "mdi-heart",
+      },
+      click(data) {
+        console.log("data: ", data);
       },
     },
-    click(data) {
-      console.log("data: ", data);
-    },
-  },
-};
+  };
+<\/script>
 
 <template>
   <DataForm id="contact-form" :api="api" />
@@ -185,7 +192,9 @@ The \`api\` object defines the structure of your form, including:
 
 - **rows**: An array of form rows, each containing an array of input fields.
 - **input**: An object representing each form field with options and validation rules.
-- **submit**: An object defining the submission button's properties, such as title, color, options, icon, and a click handler.
+- **submit**: The submit button's props (\`options\`), plus the \`click\` and optional \`beforeSubmit\` handlers that receive the form data.
+
+In TypeScript, pass your form's DTO to \`FormApi\` (e.g. \`FormApi<ContactDto>\`): field names, default values, conditionals and the submitted data are then type-checked, and each field's \`options\` accept the props of the Vuetify component its \`type\` renders.
 
 ## License
 
