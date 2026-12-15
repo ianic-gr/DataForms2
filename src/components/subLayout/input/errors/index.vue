@@ -1,13 +1,13 @@
-<script setup>
-const props = defineProps({
-  items: {
-    type: Array,
-    default: () => [],
-  },
-  formId: {
-    type: String,
-    required: true,
-  },
+<script setup lang="ts">
+import type { Column } from "@/types";
+
+interface Props {
+  items?: Column[];
+  formId: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  items: () => [],
 });
 </script>
 

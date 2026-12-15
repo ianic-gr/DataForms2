@@ -1,36 +1,23 @@
-<script setup>
-const cols = ref(null);
+<script setup lang="ts">
+import type { Column, RowTheme } from "@/types";
+import { columnFields } from "@/utils/columnFields";
 
-const props = defineProps({
-  items: {
-    type: Array,
-    default: () => [],
-  },
-  formId: {
-    type: String,
-    required: true,
-  },
-  theme: {
-    type: String,
-    default: "Plain",
-  },
-  loading: {
-    type: Boolean,
-    default: false,
-  },
+const cols = ref<Column[] | null>(null);
+
+interface Props {
+  items?: Column[];
+  formId: string;
+  theme?: RowTheme;
+  loading?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  items: () => [],
+  theme: "Plain",
 });
 
 //Manipulates the column attributes (for now apply the underscore rules (_responsive))
-const parsedCol = (col) => {
-  const ret = {};
-
-  Object.keys(col).forEach((colField) => {
-    if (colField.startsWith("_")) return;
-    ret[colField] = col[colField];
-  });
-
-  return ret;
-};
+const parsedCol = columnFields;
 
 onMounted(() => {
   cols.value = props.items;

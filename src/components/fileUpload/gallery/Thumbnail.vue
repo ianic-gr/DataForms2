@@ -1,17 +1,14 @@
 <script setup lang="ts">
-  const dataformsPluginOptions = inject<Record<string, any>>("dataformsPluginOptions");
+  import type { DataformsPluginOptions, FileUploadThumbnailProps } from "@/types";
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
-  interface Props {
-    img: any;
-    uploaded?: boolean;
-  }
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<FileUploadThumbnailProps>(), {
     uploaded: true,
   });
 
-  const dialog = ref();
+  const dialog = ref<boolean>();
   const isImage = ref(true);
-  const imageUrl = ref();
+  const imageUrl = ref<string>();
   const fileError = ref(false);
 
   const ZOOM_STEP = 0.25;
@@ -54,13 +51,14 @@
 
   onMounted(async () => {
     if (!props.uploaded) {
-      isImage.value = props.img.type.startsWith("image/");
+      const file = props.img as File;
+      isImage.value = file.type.startsWith("image/");
       if (isImage.value) {
-        imageUrl.value = URL.createObjectURL(props.img);
+        imageUrl.value = URL.createObjectURL(file);
       }
     } else {
       try {
-        const res = await fetch(props.img);
+        const res = await fetch(props.img as string);
         if (!res.ok) {
           throw new Error(`HTTP error! Status: ${res.status}`);
         }
@@ -132,7 +130,7 @@
           <v-icon v-else size="50" :icon="dataformsPluginOptions?.icons.fileUpload.file" />
           <br>
           <div class="text-truncate w-100">
-            {{ imageUrl || img.name }}
+            {{ imageUrl || (img as File).name }}
           </div>
         </div>
       </v-card-text>

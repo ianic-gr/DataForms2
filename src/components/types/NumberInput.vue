@@ -1,31 +1,24 @@
-<script setup>
+<script setup lang="ts">
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
   import { deepEqual } from "@/utils/deepEqual";
 
   defineOptions({ inheritAttrs: false });
 
-  const props = defineProps({
-    input: {
-      type: Object,
-      default: () => ({}),
-    },
-    inputKey: {
-      type: String,
-      default: "",
-    },
-    options: {
-      type: Object,
-      default: () => ({}),
-    },
-    formId: {
-      required: true,
-      type: String,
-    },
-    events: {
-      type: Object,
-      default: () => ({}),
-    },
+  interface Props {
+    input?: InputConfig;
+    inputKey?: string;
+    options?: InputOptions;
+    formId: string;
+    events?: InputEvents;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    input: () => ({}),
+    inputKey: "",
+    options: () => ({}),
+    events: () => ({}),
   });
 
   const { field: fieldValue } = useFieldType(props);
@@ -34,7 +27,7 @@
     initialValue: props.options.default,
   });
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<unknown>("return");
 
   watch(
     fieldValue,
@@ -53,10 +46,10 @@
   <div>
     <v-number-input
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :error-messages="errorMessage"
       v-on="events"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">
         <slot :name="inputSlot.template" v-bind="slotProps" />

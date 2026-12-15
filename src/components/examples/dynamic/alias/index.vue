@@ -1,17 +1,14 @@
 <script setup lang="ts">
-import type { AliasLanguages } from "@/types/Alias";
+import type { AliasInputProps, AliasLanguages, AliasTranslations, DataformsPluginOptions } from "@/types";
 import fillAttributes from "@/utils/fillAttributes";
 import fillEmptyAttributes from "@/utils/fillEmptyAttributes";
 import { computed, ref } from "vue";
 
-const dataformsPluginOptions = inject<Record<string, any>>("dataformsPluginOptions");
+const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
-interface Props {
-  fieldProps?: Record<string, any>;
-}
-defineProps<Props>();
+defineProps<AliasInputProps>();
 
-const alias = defineModel<Record<AliasLanguages, string>>({ required: true });
+const alias = defineModel<AliasTranslations>({ required: true });
 
 const dialog = ref<boolean>(false);
 

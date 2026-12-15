@@ -1,30 +1,23 @@
-<script setup>
+<script setup lang="ts">
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
 
   defineOptions({ inheritAttrs: false });
 
-  const props = defineProps({
-    input: {
-      type: Object,
-      default: () => ({}),
-    },
-    inputKey: {
-      type: String,
-      default: "",
-    },
-    options: {
-      type: Object,
-      default: () => ({}),
-    },
-    formId: {
-      required: true,
-      type: String,
-    },
-    events: {
-      type: Object,
-      default: () => ({}),
-    },
+  interface Props {
+    input?: InputConfig;
+    inputKey?: string;
+    options?: InputOptions;
+    formId: string;
+    events?: InputEvents;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    input: () => ({}),
+    inputKey: "",
+    options: () => ({}),
+    events: () => ({}),
   });
 
   const { field: fieldValue } = useFieldType(props);
@@ -33,13 +26,13 @@
     initialValue: props.options.default,
   });
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<string>("return");
 
   // `return` holds a comma-separated list of file names
-  const fileNames = (v) => {
+  const fileNames = (v: unknown) => {
     if (v === null || v === undefined) return "";
     return (Array.isArray(v) ? v : [v])
-      .map((item) => item?.name ?? "")
+      .map((item: { name?: string } | null) => item?.name ?? "")
       .filter(Boolean)
       .join(", ");
   };
@@ -64,10 +57,10 @@
   <div>
     <v-file-input
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :error-messages="errorMessage"
       v-on="events"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">
         <slot :name="inputSlot.template" v-bind="slotProps" />

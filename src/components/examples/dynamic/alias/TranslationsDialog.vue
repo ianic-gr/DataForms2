@@ -1,18 +1,16 @@
 <script setup lang="ts">
-  import type { AliasLanguages } from "@/types/Alias";
+  import type { AliasTranslations, DataformsPluginOptions } from "@/types";
   import deepClone from "@/utils/deepClone";
 
-  const dataformsPluginOptions = inject<Record<string, any>>("dataformsPluginOptions");
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
-  const emit = defineEmits(["submit"]);
+  const emit = defineEmits<{ submit: [translations: AliasTranslations] }>();
   const dialog = defineModel<boolean>({ default: false });
-  const alias = defineModel<Record<AliasLanguages, string>>("alias", {
-    default: () => {
-      return {};
-    },
+  const alias = defineModel<AliasTranslations>("alias", {
+    default: () => ({}) as AliasTranslations,
   });
 
-  const translations = ref<Record<AliasLanguages, string>>({
+  const translations = ref<AliasTranslations>({
     en: "",
     el: "",
     de: "",
@@ -25,7 +23,7 @@
     emit("submit", translations.value);
   };
 
-  watch(alias, (v: any) => (translations.value = deepClone(v)), {
+  watch(alias, (v) => (translations.value = deepClone(v)), {
     immediate: true,
     deep: true,
   });

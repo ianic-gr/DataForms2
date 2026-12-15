@@ -1,20 +1,16 @@
-<script setup>
-import { useLeafValidation } from "@/composables/useLeafValidation.js";
-import { useSlotsPrepare } from "@/composables/useSlotsPrepare.js";
+<script setup lang="ts">
+import { useLeafValidation } from "@/composables/useLeafValidation";
+import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
+import type { AnyRecord, SubLayoutItem } from "@/types";
 
-const props = defineProps({
-  items: {
-    type: Array,
-    default: () => [],
-  },
-  options: {
-    type: Object,
-    default: () => {},
-  },
-  id: {
-    type: String,
-    required: true,
-  },
+interface Props {
+  items?: SubLayoutItem[];
+  options?: AnyRecord;
+  id: string;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  items: () => [],
 });
 
 const { leaf, handleLeafError } = useLeafValidation(props);

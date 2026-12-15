@@ -1,23 +1,19 @@
-<script setup>
+<script setup lang="ts">
+  import type { InputConfig, InputOptions, InputEvents } from "@/types";
   import DOMPurify from "dompurify";
 
-  const props = defineProps({
-    input: {
-      type: Object,
-      default: () => ({}),
-    },
-    inputKey: {
-      type: String,
-      default: "",
-    },
-    options: {
-      type: Object,
-      default: () => ({}),
-    },
-    events: {
-      type: Object,
-      default: () => ({}),
-    },
+  interface Props {
+    input?: InputConfig;
+    inputKey?: string;
+    options?: InputOptions;
+    events?: InputEvents;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    input: () => ({}),
+    inputKey: "",
+    options: () => ({}),
+    events: () => ({}),
   });
 
   const safeHtml = computed(() => (props.options.html ? DOMPurify.sanitize(props.options.html) : ""));

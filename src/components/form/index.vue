@@ -1,35 +1,40 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends FormFields = FormFields">
   import { ref, onMounted, watch, provide, onBeforeUnmount, nextTick, computed } from "vue";
   import { useDataformsStore } from "@/stores/dataFormsStore";
   import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
   import { defineRule, useForm, configure } from "vee-validate";
   import { all } from "@vee-validate/rules";
   import { localize } from "@vee-validate/i18n";
-  import deepClone from "@/utils/deepClone.js";
+  import deepClone from "@/utils/deepClone";
+  import type {
+    DataFormEmits,
+    DataFormEventDetail,
+    DataFormExposed,
+    DataFormProps,
+    ExternalValidation,
+    FormErrors,
+    FormFields,
+    FormRow,
+    FormState,
+  } from "@/types";
   import { defu } from "defu";
   import { useI18n } from "vue-i18n";
 
-  const binder = defineModel<Record<string, any>>("binder", { default: () => ({}) });
-  const validation = defineModel<Record<string, any>>("validation", {
+  // `T` is the form's DTO, inferred from `api` (e.g. `FormApi<ContactDto>`).
+  // The binder may start partial (e.g. `{}`); after mount it holds every field.
+  const binder = defineModel<Partial<T>>("binder", { default: () => ({}) });
+  const validation = defineModel<ExternalValidation<T>>("validation", {
     default: () => ({}),
   });
 
-  interface Props {
-    id: string;
-    api: Record<string, any>;
-    locale?: string;
-    localeStrings?: Record<string, any>;
-    options?: typeof configure;
-    veeValidateConfig?: Parameters<typeof configure>[0];
-  }
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<DataFormProps<T>>(), {
     locale: "en",
     localeStrings: () => ({}),
     options: () => ({}),
     veeValidateConfig: () => ({}),
   });
 
-  const emit = defineEmits(["dataFormSubmit", "dataFormSubmitSuccess", "dataFormSubmitFailed", "dataFormSubmitWithErrors"]);
+  const emit = defineEmits<DataFormEmits<T>>();
 
   const { t } = useI18n();
 
@@ -66,20 +71,24 @@
 
   const { getCurrentForm, addForm, removeForm, makeFormValid, makeFormInvalid, setFormErrors } = dataformsStore;
 
-  const vFormRef = ref();
+  const vFormRef = ref<{ $el: HTMLElement } | null>(null);
   const loading = ref(false);
   const submitOK = ref(false);
-  const initFormValues = ref();
+  const initFormValues = ref<FormFields>();
 
   const submitEvent = new Event("dataFormSubmit");
-  const submitSuccessEvent = new CustomEvent("dataFormSubmitSuccess", {
+  const submitSuccessEvent = new CustomEvent<DataFormEventDetail>("dataFormSubmitSuccess", {
     detail: { formID: props.id },
   });
-  const submitFailedEvent = new CustomEvent("dataFormSubmitFailed", {
+  const submitFailedEvent = new CustomEvent<DataFormEventDetail>("dataFormSubmitFailed", {
     detail: { formID: props.id },
   });
 
-  const theForm = computed(() => getCurrentForm(props.id));
+  // The form is registered in the store in onMounted, before any of the code below reads it.
+  // The row components render any DTO, so they work on untyped rows.
+  const rows = computed(() => props.api.rows as FormRow[]);
+
+  const theForm = computed(() => getCurrentForm(props.id) as FormState);
   const formOptions = computed(() => {
     const defaultOptions = {
       submitReadonlyFields: true,
@@ -97,7 +106,7 @@
     }
   };
 
-  const leaveAlertWhenDataChanges = (event: any) => {
+  const leaveAlertWhenDataChanges = (event: BeforeUnloadEvent) => {
     if (!formOptions.value.leaveAlertWhenDataChanges) return;
 
     if (JSON.stringify(initFormValues.value) !== JSON.stringify(theForm.value.fields) && !submitOK.value) {
@@ -127,13 +136,13 @@
 
   const { handleSubmit, setFieldError } = useForm();
 
-  const submit = async (softSubmit = false, forceSubmitSuccess = false) => {
+  const submit: DataFormExposed["submit"] = async (softSubmit = false, forceSubmitSuccess = false) => {
     let validateStatus = false;
     submitOK.value = false;
     makeFormInvalid(props.id);
 
     if (props.api.submit?.beforeSubmit) {
-      await props.api.submit.beforeSubmit(theForm.value.fields);
+      await props.api.submit.beforeSubmit(theForm.value.fields as T);
     }
 
     setFormErrors({
@@ -153,13 +162,13 @@
       async () => {
         const validationErrors = Object.entries(validation.value)
           .filter(([, value]) => value !== null)
-          .reduce((acc: any, [key, value]) => {
-            acc[key] = value;
+          .reduce<Record<string, string>>((acc, [key, value]) => {
+            acc[key] = value as string;
             return acc;
           }, {});
 
         if (Object.keys(validationErrors).length) {
-          Object.entries(validationErrors).forEach(([field, error]: any) => {
+          Object.entries(validationErrors).forEach(([field, error]) => {
             setFieldError(field, error);
           });
 
@@ -183,9 +192,9 @@
   const validateOnly = () => submit(true);
 
   const submitSuccess = async () => {
-    const theForm = getCurrentForm(props.id);
+    const theForm = getCurrentForm(props.id) as FormState;
 
-    const cleanedData: Record<string, any> = Object.fromEntries(
+    const cleanedData: FormFields = Object.fromEntries(
       Object.entries(theForm.fields).filter(([key]) => !theForm.inputs[key]?.readOnly)
     );
 
@@ -196,11 +205,11 @@
 
     try {
       if (props.api.submit) {
-        await props.api.submit.click(fields);
+        await props.api.submit.click(fields as T);
       }
 
       document.dispatchEvent(submitSuccessEvent);
-      emit("dataFormSubmitSuccess", fields);
+      emit("dataFormSubmitSuccess", fields as T);
 
       theForm.unsaved = false;
     } catch (error) {
@@ -208,7 +217,7 @@
     }
   };
 
-  const submitErrors = (errors: Record<string, any>) => {
+  const submitErrors = (errors: FormErrors) => {
     setFormErrors({
       formId: props.id,
       errors,
@@ -221,7 +230,7 @@
 
   const loadLocale = async (locale: string) => {
     try {
-      const localeMap: Record<string, any> = {
+      const localeMap: Record<string, () => Promise<{ default: Record<string, unknown> }>> = {
         en: () => import("@vee-validate/i18n/dist/locale/en.json"),
         el: () => import("@vee-validate/i18n/dist/locale/el.json"),
         de: () => import("@vee-validate/i18n/dist/locale/de.json"),
@@ -235,10 +244,10 @@
 
       const { default: localeMessages } = await localeMap[locale]();
 
-      const fieldLabels: Record<string, any> = {};
+      const fieldLabels: Record<string, string> = {};
 
       if (theForm.value?.inputs) {
-        Object.entries(theForm.value.inputs).forEach(([key, input]: any) => {
+        Object.entries(theForm.value.inputs).forEach(([key, input]) => {
           const label = input?.options?.label;
           if (label) {
             fieldLabels[key] = `${label} (${key})`;
@@ -278,7 +287,7 @@
     await nextTick();
 
     theForm.value.fields = defu(binder.value, theForm.value.fields);
-    binder.value = theForm.value.fields;
+    binder.value = theForm.value.fields as T;
 
     loadLocale(props.locale);
     window.addEventListener("beforeunload", leaveAlertWhenDataChanges);
@@ -291,19 +300,23 @@
 
   provide("dataformsStore", dataformsStore);
 
-  defineExpose({
+  const exposed: DataFormExposed = {
     setLoading,
     changeLeaf,
-    dataformsStore,
     submit,
     validateOnly,
+  };
+
+  defineExpose({
+    ...exposed,
+    dataformsStore,
   });
 </script>
 
 <template>
   <v-form ref="vFormRef" @submit.prevent="submit()">
     <transition-group name="form">
-      <FormRow v-for="(row, i) in api.rows" :id="id" :key="i" :row="row" :loading="loading">
+      <FormRow v-for="(row, i) in rows" :id="id" :key="i" :row="row" :loading="loading">
         <template
           v-for="(inputSlot, inputSlotKey) in getApiSlots(row)"
           :key="inputSlotKey"
@@ -320,13 +333,13 @@
     </transition-group>
     <v-row class="dataforms-actions-row">
       <v-col v-if="typeof api.submit === 'object' || $slots.buttons" class="d-flex align-center justify-end">
-        <slot name="buttons" :submit-props="{ type: 'submit', class: 'ms-2', ...(api.submit.options || {}) }" />
+        <slot name="buttons" :submit-props="{ type: 'submit', class: 'ms-2', ...(api.submit?.options || {}) }" />
         <v-btn
           v-if="typeof api.submit === 'object' && !$slots.buttons"
           type="submit"
           class="ms-2"
           :loading="loading"
-          v-bind="api.submit.options || {}"
+          v-bind="api.submit?.options || {}"
         />
       </v-col>
     </v-row>

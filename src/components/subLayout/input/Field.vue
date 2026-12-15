@@ -1,42 +1,29 @@
-<script setup>
-  import { useConditionals } from "@/composables/useConditionals.js";
+<script setup lang="ts">
+  import type { Column, DataformsPluginOptions, InputConfig, RowTheme } from "@/types";
+  import { useConditionals } from "@/composables/useConditionals";
   import { useInputFieldComponents } from "@/composables/useInputFieldComponents";
   import { normalizeString } from "@/utils/normalizeString";
 
-  const dataformsPluginOptions = inject("dataformsPluginOptions");
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
   const types = useInputFieldComponents();
 
-  const props = defineProps({
-    input: {
-      type: Object,
-      required: true,
-    },
-    inputKey: {
-      type: String,
-      required: true,
-    },
-    items: {
-      type: Array,
-      default: () => [],
-    },
-    formId: {
-      type: String,
-      required: true,
-    },
-    theme: {
-      type: String,
-      required: true,
-    },
-    loading: {
-      type: Boolean,
-      default: false,
-    },
+  interface Props {
+    input: InputConfig;
+    inputKey: string;
+    items?: Column[];
+    formId: string;
+    theme: RowTheme;
+    loading?: boolean;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    items: () => [],
   });
 
   const { showOnConditions } = useConditionals(props.formId);
 
-  const fieldReturn = ref();
+  const fieldReturn = ref<unknown>();
 
   const hasLabelTitle = computed(() => {
     return props.theme === "Fluid" && label.value;

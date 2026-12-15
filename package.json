@@ -1,6 +1,6 @@
 {
   "name": "@ianicdev/dataforms2",
-  "version": "1.18.10",
+  "version": "1.20.0",
   "type": "module",
   "types": "./lib/index.d.ts",
   "homepage": "https://ianic-gr.github.io/DataForms2/",
@@ -33,10 +33,7 @@
   "license": "MIT",
   "files": [
     "dist/",
-    "lib/",
-    "lib/index.d.ts",
-    "lib/locale.d.ts",
-    "lib/locale/index.d.ts"
+    "lib/"
   ],
   "typesVersions": {
     "*": {
@@ -50,7 +47,8 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "rm -rf dist && vue-tsc --noEmit && vite build",
+    "build": "rm -rf dist && vue-tsc --noEmit && npm run build:types && vite build",
+    "build:types": "rm -rf lib/types && tsc -p tsconfig.types.json",
     "build:pages": "cross-env BUILD_TYPE=pages vite build && touch ./dist/.nojekyll && cp ./dist/index.html ./dist/404.html",
     "preview": "vite preview",
     "type-check": "vue-tsc --build --force",
@@ -59,44 +57,43 @@
     "update": "npx npm-check-updates --interactive --format group"
   },
   "dependencies": {
-    "@babel/runtime": "^8.1.3",
+    "@babel/runtime": "^8.1.7",
     "@mdi/font": "^7.4.47",
-    "@stackblitz/sdk": "^1.11.1",
     "@uivjs/vue-markdown-preview": "^1.0.5",
     "@vee-validate/i18n": "^4.15.1",
     "@vee-validate/rules": "^4.15.1",
     "core-js": "^3.51.0",
     "defu": "^6.1.7",
-    "dompurify": "^3.5.0",
+    "dompurify": "^3.5.1",
     "moment": "^2.31.0",
     "pinia": "^4.1.0",
     "roboto-fontface": "*",
     "uuid": "^14.0.3",
     "vee-validate": "^4.15.1",
-    "vue": "^3.5.46",
-    "vue-i18n": "^11.4.24",
-    "vue-router": "^5.5.1",
-    "vuetify": "^4.3.4"
+    "vue": "^3.5.47",
+    "vue-i18n": "^11.5.0",
+    "vue-router": "^5.7.1",
+    "vuetify": "^4.4.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@tsconfig/node22": "^22.0.7",
-    "@types/node": "^26.6.11",
-    "@vitejs/plugin-vue": "^6.0.11",
+    "@tsconfig/node22": "^22.0.8",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
     "cross-env": "^10.1.0",
-    "eslint": "^10.15.0",
-    "eslint-plugin-vue": "^10.12.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
     "gh-pages": "^6.3.0",
-    "sass": "^1.108.2",
+    "sass": "^1.109.0",
     "typescript": "^6.0.3",
     "unplugin-auto-import": "^21.1.0",
     "unplugin-fonts": "^2.1.0",
     "unplugin-vue-components": "^32.1.0",
-    "vite": "^8.3.8",
-    "vite-plugin-vue-layouts-next": "^3.3.1",
+    "vite": "^8.4.3",
+    "vite-plugin-vue-layouts-next": "^3.3.2",
     "vite-plugin-vuetify": "^2.1.3",
-    "vue-tsc": "^3.3.14"
+    "vue-tsc": "^3.4.1"
   }
 }

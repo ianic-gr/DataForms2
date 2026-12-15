@@ -1,16 +1,6 @@
-interface InputEvents<T> {
-  onSelect?: (value: T) => void;
-  onBlur?: (value: T) => void;
-  onChange?: (value: T) => void;
-  onClick?: (value: T) => void;
-  onDelete?: (value: T) => void;
-}
+import type { InputEvents } from "@/types";
 
-interface UseInputEventsProps<T> {
-  events?: InputEvents<T>;
-}
-
-export function useInputEvents<T>(props: UseInputEventsProps<T> = {}) {
+export function useInputEvents<T>(props: { events?: InputEvents<T> } = {}) {
   const onSelect = (value: T): void => {
     if (!props.events || !("onSelect" in props.events) || !props.events.onSelect) return;
 

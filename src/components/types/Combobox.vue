@@ -1,4 +1,5 @@
-<script setup>
+<script setup lang="ts">
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useInputEvents } from "@/composables/useInputEvents";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
@@ -6,27 +7,19 @@
 
   defineOptions({ inheritAttrs: false });
 
-  const props = defineProps({
-    input: {
-      type: Object,
-      default: () => ({}),
-    },
-    inputKey: {
-      type: String,
-      default: "",
-    },
-    options: {
-      type: Object,
-      default: () => ({}),
-    },
-    formId: {
-      required: true,
-      type: String,
-    },
-    events: {
-      type: Object,
-      default: () => ({}),
-    },
+  interface Props {
+    input?: InputConfig;
+    inputKey?: string;
+    options?: InputOptions;
+    formId: string;
+    events?: InputEvents;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    input: () => ({}),
+    inputKey: "",
+    options: () => ({}),
+    events: () => ({}),
   });
 
   const { field: fieldValue } = useFieldType(props);
@@ -37,7 +30,7 @@
 
   const { onSelect } = useInputEvents(props);
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<unknown>("return");
 
   watch(
     fieldValue,
@@ -53,25 +46,25 @@
 
   // Assign a new value instead of mutating in place. The watchers are not
   // deep, so `splice` would update the chips but not vee-validate or the store.
-  const removeSelection = (index) => {
+  const removeSelection = (index: number) => {
     if (Array.isArray(fieldValue.value)) {
-      fieldValue.value = fieldValue.value.filter((_, i) => i !== index);
+      fieldValue.value = fieldValue.value.filter((_: unknown, i: number) => i !== index);
     } else {
       fieldValue.value = null;
     }
   };
 
-  const isKnownItem = (item) => !!props.options.items?.some((o) => JSON.stringify(o) === JSON.stringify(item.raw));
+  const isKnownItem = (item: { raw: unknown }) => !!props.options.items?.some((o: unknown) => JSON.stringify(o) === JSON.stringify(item.raw));
 </script>
 
 <template>
   <div>
     <v-combobox
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :error-messages="errorMessage"
       v-on="events"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
       @change="onSelect"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">

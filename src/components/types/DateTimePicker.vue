@@ -1,31 +1,24 @@
-<script setup>
+<script setup lang="ts">
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import moment from "moment";
   import { useDateTimeFieldType } from "@/composables/useDateTimeFieldType";
   import { useField } from "vee-validate";
 
   defineOptions({ inheritAttrs: false });
 
-  const props = defineProps({
-    input: {
-      type: Object,
-      default: () => ({}),
-    },
-    inputKey: {
-      type: String,
-      default: "",
-    },
-    options: {
-      type: Object,
-      default: () => ({}),
-    },
-    formId: {
-      required: true,
-      type: String,
-    },
-    events: {
-      type: Object,
-      default: () => ({}),
-    },
+  interface Props {
+    input?: InputConfig;
+    inputKey?: string;
+    options?: InputOptions;
+    formId: string;
+    events?: InputEvents;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    input: () => ({}),
+    inputKey: "",
+    options: () => ({}),
+    events: () => ({}),
   });
 
   const { value: inputModel, errorMessage } = useField(props.inputKey, !props.input.readOnly ? props.input.validation : "", {
@@ -35,7 +28,7 @@
   const { field, currentFormData, date, time, formattedDateTime, defaultDateFormat, defaultTimeFormat } =
     useDateTimeFieldType(props);
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<string>("return");
 
   const dialog = ref(false);
   const pickerTab = ref("date");
@@ -54,7 +47,7 @@
 
   const saveDate = () => {
     if (date.value) {
-      const datePart = moment(date.value).format(defaultDateFormat);
+      const datePart = moment(date.value as Date).format(defaultDateFormat);
       const timePart = time.value ?? "00:00";
 
       field.value = moment(`${datePart} ${timePart}`, `${defaultDateFormat} ${defaultTimeFormat}`).format(
@@ -89,7 +82,7 @@
   <div>
     <v-text-field
       :model-value="formattedDateTime"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       readonly
       :error-messages="errorMessage"
       @click:clear="clear"
@@ -114,7 +107,7 @@
                 />
               </v-tabs-window-item>
               <v-tabs-window-item value="time">
-                <v-time-picker v-model="time" width="auto" />
+                <v-time-picker v-model="time" v-bind="options?.timepicker" width="auto" />
               </v-tabs-window-item>
             </v-tabs-window>
           </v-card-text>

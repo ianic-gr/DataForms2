@@ -1,22 +1,24 @@
-<script setup>
+<script setup lang="ts">
+  import type { AnyRecord, DataformsPluginOptions, InputOptions, UploadedFile } from "@/types";
   import { v4 as uuidv4 } from "uuid";
   import { useI18n } from "vue-i18n";
 
-  const dataformsPluginOptions = inject("dataformsPluginOptions");
+  const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
-  const props = defineProps({
-    options: {
-      type: Object,
-      default: () => {},
-    },
+  interface Props {
+    options?: InputOptions;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    options: () => ({}),
   });
 
-  const emit = defineEmits(["submitFiles"]);
+  const emit = defineEmits<{ submitFiles: [files: UploadedFile[]] }>();
 
   const { t } = useI18n();
 
   const dialog = ref(false);
-  const uploadFiles = ref();
+  const uploadFiles = ref<File | File[]>();
   const fileUpload = ref();
 
   const submit = () => {
@@ -27,7 +29,7 @@
       files.map((file) => {
         return {
           id: uuidv4(),
-          file,
+          file: file as File,
         };
       })
     );
@@ -46,13 +48,13 @@
     return `${parseFloat((bytes / Math.pow(1024, i)).toFixed(2))}${units[i]}`;
   });
 
-  const fileSizeRule = (files) => {
+  const fileSizeRule = (files: File | File[] | null | undefined) => {
     if (!files || !fileSize.value) return true;
 
     const fileList = Array.isArray(files) ? files : [files];
 
     return (
-      fileList.every((file) => file.size <= props.options.maxFileSize) ||
+      fileList.every((file) => file.size <= props.options.maxFileSize!) ||
       t("$dataforms.fileUpload.maxFileSizeError", { size: fileSize.value })
     );
   };
@@ -66,7 +68,7 @@
           <v-file-upload
             ref="fileUpload"
             v-model="uploadFiles"
-            v-bind="options"
+            v-bind="options as AnyRecord"
             :density="!uploadFiles ? 'default' : 'compact'"
             :icon="dataformsPluginOptions?.icons.fileUpload.cloudUpload"
             :messages="[options.filterByType, fileSize].filter((item) => item).join(', ')"

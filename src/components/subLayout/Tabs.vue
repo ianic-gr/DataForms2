@@ -1,40 +1,34 @@
-<script setup>
-import defu from "defu";
-import { useLeafValidation } from "@/composables/useLeafValidation.js";
-import { useSlotsPrepare } from "@/composables/useSlotsPrepare.js";
+<script setup lang="ts">
+  import defu from "defu";
+  import { useLeafValidation } from "@/composables/useLeafValidation";
+  import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
+  import type { TabsOptions, SubLayoutItem } from "@/types";
 
-const props = defineProps({
-  items: {
-    type: Array,
-    default: () => [],
-  },
-  options: {
-    type: Object,
-    default: () => {},
-  },
-  id: {
-    type: String,
-    required: true,
-  },
-});
+  interface Props {
+    items?: SubLayoutItem[];
+    options?: TabsOptions;
+    id: string;
+  }
 
-const { leaf, handleLeafError } = useLeafValidation(props);
-const { getApiSlots } = useSlotsPrepare();
+  const props = withDefaults(defineProps<Props>(), {
+    items: () => [],
+  });
 
-const tabsOptions = computed(() => {
-  return defu(
-    {
-      header: null,
-    },
-    props.options
-  );
-});
+  const { leaf, handleLeafError } = useLeafValidation(props);
+  const { getApiSlots } = useSlotsPrepare();
 
-onMounted(() => {
-  document.addEventListener("dataFormSubmitFailed", (e) =>
-    handleLeafError(e.detail.formID)
-  );
-});
+  const tabsOptions = computed(() => {
+    return defu(
+      {
+        header: null,
+      } as TabsOptions,
+      props.options
+    );
+  });
+
+  onMounted(() => {
+    document.addEventListener("dataFormSubmitFailed", (e) => handleLeafError(e.detail.formID));
+  });
 </script>
 
 <template>
@@ -48,11 +42,7 @@ onMounted(() => {
     >
       <v-toolbar-title>{{ tabsOptions.header }}</v-toolbar-title>
     </v-toolbar>
-    <v-tabs
-      v-model="leaf"
-      :slider-color="tabsOptions.color || 'primary'"
-      :vertical="!tabsOptions.horizontal"
-    >
+    <v-tabs v-model="leaf" :slider-color="tabsOptions.color || 'primary'" :vertical="!tabsOptions.horizontal">
       <v-tab v-for="(item, i) in items" :key="i">
         {{ item.title }}
       </v-tab>
@@ -63,12 +53,7 @@ onMounted(() => {
         <v-tabs-window-item v-for="(item, i) in items" :key="`tabitem_${i}`" eager>
           <v-card class="sublayout-tabs__tab-card" flat>
             <v-card-text>
-              <SubLayoutInputGroups
-                v-bind="{ ...props }"
-                :item="item"
-                :leaf="leaf"
-                :tab-key="i"
-              >
+              <SubLayoutInputGroups v-bind="{ ...props }" :item="item" :leaf="leaf" :tab-key="i">
                 <template
                   v-for="(inputSlot, inputSlotKey) in getApiSlots(item)"
                   :key="inputSlotKey"

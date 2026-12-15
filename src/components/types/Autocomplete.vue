@@ -1,4 +1,5 @@
-<script setup>
+<script setup lang="ts">
+  import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useInputEvents } from "@/composables/useInputEvents";
   import { useFieldType } from "@/composables/useFieldType";
   import { useField } from "vee-validate";
@@ -6,27 +7,19 @@
 
   defineOptions({ inheritAttrs: false });
 
-  const props = defineProps({
-    input: {
-      type: Object,
-      default: () => ({}),
-    },
-    inputKey: {
-      type: String,
-      default: "",
-    },
-    options: {
-      type: Object,
-      default: () => ({}),
-    },
-    formId: {
-      required: true,
-      type: String,
-    },
-    events: {
-      type: Object,
-      default: () => ({}),
-    },
+  interface Props {
+    input?: InputConfig;
+    inputKey?: string;
+    options?: InputOptions;
+    formId: string;
+    events?: InputEvents;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    input: () => ({}),
+    inputKey: "",
+    options: () => ({}),
+    events: () => ({}),
   });
 
   const { field: fieldValue } = useFieldType(props);
@@ -37,7 +30,7 @@
 
   const { onSelect } = useInputEvents(props);
 
-  const fieldReturn = defineModel("return");
+  const fieldReturn = defineModel<unknown>("return");
 
   const itemsCount = computed(() => props.options.items?.length ?? 0);
   const selectedAllItems = computed(() => itemsCount.value > 0 && fieldValue.value?.length === itemsCount.value);
@@ -49,7 +42,7 @@
       return;
     }
 
-    fieldValue.value = props.options.items.slice();
+    fieldValue.value = props.options.items!.slice();
   };
 
   watch(
@@ -80,10 +73,10 @@
   <div>
     <v-autocomplete
       v-model="fieldValue"
-      v-bind="{ ...$attrs, ...options }"
+      v-bind="{ ...$attrs, ...(options as AnyRecord) }"
       :error-messages="errorMessage"
       v-on="events"
-      @click="() => events && events.hasOwnProperty('onClick') && events.onClick()"
+      @click="() => events?.onClick?.()"
       @change="onSelect"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">
