@@ -9,6 +9,7 @@ You describe rows, fields, validation and the submit action in one `api` object,
 
 - 📚 Live demo & examples: <https://ianic-gr.github.io/DataForms2/>
 - 📦 npm: [`@ianicdev/dataforms2`](https://www.npmjs.com/package/@ianicdev/dataforms2)
+- 📝 Changelog: [CHANGELOG.md](./CHANGELOG.md)
 
 ---
 
@@ -749,12 +750,12 @@ async click(fields) {
 git clone https://github.com/ianic-gr/DataForms2.git
 cd DataForms2
 npm install
-npm run dev          # demo app with all examples at http://localhost:3000
+npm run dev          # docs site with live examples at http://localhost:3000
 ```
 
 | Script                | Description                                                                |
 | --------------------- | -------------------------------------------------------------------------- |
-| `npm run dev`         | Start the demo/playground (`src/pages/examples`). |
+| `npm run dev`         | Start the docs site with live examples at http://localhost:3000. |
 | `npm run build`       | Type-check and build the library into `dist/` (ESM + CJS + CSS).           |
 | `npm run build:pages` | Build the demo site for GitHub Pages.                                      |
 | `npm run deploy`      | Publish `dist/` to the `gh-pages` branch.                                  |
@@ -774,7 +775,9 @@ src/
   components/fileUpload/      # upload dialog, toolbar, gallery
   composables/                # field state, conditionals, date handling, events, slots
   stores/dataFormsStore.js    # Pinia store holding every mounted form
-  pages/                      # demo site (not part of the library)
+  pages/                      # docs site pages (not part of the library)
+  examples/                   # live examples shown by <DocsExample file="…">
+  components/docs/, docs/     # docs site components, navigation and debug helpers
 lib/
   index.d.ts                  # published type declarations
   locale/                     # published translations (@ianicdev/dataforms2/locale)
@@ -787,7 +790,8 @@ Only `dist/` and `lib/` are published. `vue`, `vuetify`, `pinia`, `vue-i18n` and
 1. Create `src/components/types/MyType.vue`. Use `useFieldType(props)` for the value/store sync and `useField()` from
    vee-validate for validation – copy `TextField.vue` as a starting point.
 2. Register it in `src/composables/useInputFieldComponents.ts`.
-3. Add an example page under `src/pages/examples/`.
+3. Add an example under `src/examples/` and show it on a docs page with `<DocsExample file="…" />`
+   (add new pages to the navigation in `src/docs/nav.ts`).
 
 ### Testing changes in a host project
 

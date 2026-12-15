@@ -11,6 +11,15 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    DocsAlert: typeof import('./components/docs/Alert.vue')['default']
+    DocsApiTable: typeof import('./components/docs/ApiTable.vue')['default']
+    DocsCode: typeof import('./components/docs/Code.vue')['default']
+    DocsDebugPanel: typeof import('./components/docs/DebugPanel.vue')['default']
+    DocsExample: typeof import('./components/docs/Example.vue')['default']
+    DocsHeading: typeof import('./components/docs/Heading.vue')['default']
+    DocsPage: typeof import('./components/docs/Page.vue')['default']
+    DocsSearch: typeof import('./components/docs/Search.vue')['default']
+    DocsSettings: typeof import('./components/docs/Settings.vue')['default']
     ExamplesDynamicAlias: typeof import('./components/examples/dynamic/alias/index.vue')['default']
     ExamplesDynamicAliasTranslationsDialog: typeof import('./components/examples/dynamic/alias/TranslationsDialog.vue')['default']
     ExamplesDynamicMap: typeof import('./components/examples/dynamic/Map.vue')['default']

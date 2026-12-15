@@ -38,128 +38,191 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/diagrams': RouteRecordInfo<
-      '/diagrams',
-      '/diagrams',
+    '/api/data-form': RouteRecordInfo<
+      '/api/data-form',
+      '/api/data-form',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/': RouteRecordInfo<
-      '/examples/',
-      '/examples',
+    '/api/form-definition': RouteRecordInfo<
+      '/api/form-definition',
+      '/api/form-definition',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/accordion': RouteRecordInfo<
-      '/examples/accordion',
-      '/examples/accordion',
+    '/api/plugin-options': RouteRecordInfo<
+      '/api/plugin-options',
+      '/api/plugin-options',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/checks-radios': RouteRecordInfo<
-      '/examples/checks-radios',
-      '/examples/checks-radios',
+    '/changelog': RouteRecordInfo<
+      '/changelog',
+      '/changelog',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/conditionals': RouteRecordInfo<
-      '/examples/conditionals',
-      '/examples/conditionals',
+    '/debug/playground': RouteRecordInfo<
+      '/debug/playground',
+      '/debug/playground',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/contactForm': RouteRecordInfo<
-      '/examples/contactForm',
-      '/examples/contactForm',
+    '/debug/troubleshooting': RouteRecordInfo<
+      '/debug/troubleshooting',
+      '/debug/troubleshooting',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/datepickers': RouteRecordInfo<
-      '/examples/datepickers',
-      '/examples/datepickers',
+    '/features/binding': RouteRecordInfo<
+      '/features/binding',
+      '/features/binding',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/dynamicComponents': RouteRecordInfo<
-      '/examples/dynamicComponents',
-      '/examples/dynamicComponents',
+    '/features/conditionals': RouteRecordInfo<
+      '/features/conditionals',
+      '/features/conditionals',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/epic': RouteRecordInfo<
-      '/examples/epic',
-      '/examples/epic',
+    '/features/i18n': RouteRecordInfo<
+      '/features/i18n',
+      '/features/i18n',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/fileInput': RouteRecordInfo<
-      '/examples/fileInput',
-      '/examples/fileInput',
+    '/features/readonly': RouteRecordInfo<
+      '/features/readonly',
+      '/features/readonly',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/fileUpload': RouteRecordInfo<
-      '/examples/fileUpload',
-      '/examples/fileUpload',
+    '/features/slots': RouteRecordInfo<
+      '/features/slots',
+      '/features/slots',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/numberInput': RouteRecordInfo<
-      '/examples/numberInput',
-      '/examples/numberInput',
+    '/features/submit': RouteRecordInfo<
+      '/features/submit',
+      '/features/submit',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/password': RouteRecordInfo<
-      '/examples/password',
-      '/examples/password',
+    '/features/validation': RouteRecordInfo<
+      '/features/validation',
+      '/features/validation',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/readonly': RouteRecordInfo<
-      '/examples/readonly',
-      '/examples/readonly',
+    '/fields/checks-radios': RouteRecordInfo<
+      '/fields/checks-radios',
+      '/fields/checks-radios',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/slots': RouteRecordInfo<
-      '/examples/slots',
-      '/examples/slots',
+    '/fields/date-pickers': RouteRecordInfo<
+      '/fields/date-pickers',
+      '/fields/date-pickers',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/tabs': RouteRecordInfo<
-      '/examples/tabs',
-      '/examples/tabs',
+    '/fields/dynamic': RouteRecordInfo<
+      '/fields/dynamic',
+      '/fields/dynamic',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/themes/Breeze': RouteRecordInfo<
-      '/examples/themes/Breeze',
-      '/examples/themes/Breeze',
+    '/fields/epic': RouteRecordInfo<
+      '/fields/epic',
+      '/fields/epic',
       Record<never, never>,
       Record<never, never>,
       | never
     >,
-    '/examples/themes/Fluid': RouteRecordInfo<
-      '/examples/themes/Fluid',
-      '/examples/themes/Fluid',
+    '/fields/file-input': RouteRecordInfo<
+      '/fields/file-input',
+      '/fields/file-input',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/fields/file-upload': RouteRecordInfo<
+      '/fields/file-upload',
+      '/fields/file-upload',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/fields/selects': RouteRecordInfo<
+      '/fields/selects',
+      '/fields/selects',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/fields/text-inputs': RouteRecordInfo<
+      '/fields/text-inputs',
+      '/fields/text-inputs',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/getting-started/installation': RouteRecordInfo<
+      '/getting-started/installation',
+      '/getting-started/installation',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/getting-started/quick-start': RouteRecordInfo<
+      '/getting-started/quick-start',
+      '/getting-started/quick-start',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/layout/accordion': RouteRecordInfo<
+      '/layout/accordion',
+      '/layout/accordion',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/layout/grid': RouteRecordInfo<
+      '/layout/grid',
+      '/layout/grid',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/layout/tabs': RouteRecordInfo<
+      '/layout/tabs',
+      '/layout/tabs',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    '/layout/themes': RouteRecordInfo<
+      '/layout/themes',
+      '/layout/themes',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -185,145 +248,217 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
-    'src/pages/diagrams.vue': {
+    'src/pages/api/data-form.vue': {
       routes:
-        | '/diagrams'
+        | '/api/data-form'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/index.vue': {
+    'src/pages/api/form-definition.vue': {
       routes:
-        | '/examples/'
+        | '/api/form-definition'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/accordion.vue': {
+    'src/pages/api/plugin-options.vue': {
       routes:
-        | '/examples/accordion'
+        | '/api/plugin-options'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/checks-radios.vue': {
+    'src/pages/changelog.vue': {
       routes:
-        | '/examples/checks-radios'
+        | '/changelog'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/conditionals.vue': {
+    'src/pages/debug/playground.vue': {
       routes:
-        | '/examples/conditionals'
+        | '/debug/playground'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/contactForm.vue': {
+    'src/pages/debug/troubleshooting.vue': {
       routes:
-        | '/examples/contactForm'
+        | '/debug/troubleshooting'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/datepickers.vue': {
+    'src/pages/features/binding.vue': {
       routes:
-        | '/examples/datepickers'
+        | '/features/binding'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/dynamicComponents.vue': {
+    'src/pages/features/conditionals.vue': {
       routes:
-        | '/examples/dynamicComponents'
+        | '/features/conditionals'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/epic.vue': {
+    'src/pages/features/i18n.vue': {
       routes:
-        | '/examples/epic'
+        | '/features/i18n'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/fileInput.vue': {
+    'src/pages/features/readonly.vue': {
       routes:
-        | '/examples/fileInput'
+        | '/features/readonly'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/fileUpload.vue': {
+    'src/pages/features/slots.vue': {
       routes:
-        | '/examples/fileUpload'
+        | '/features/slots'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/numberInput.vue': {
+    'src/pages/features/submit.vue': {
       routes:
-        | '/examples/numberInput'
+        | '/features/submit'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/password.vue': {
+    'src/pages/features/validation.vue': {
       routes:
-        | '/examples/password'
+        | '/features/validation'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/readonly.vue': {
+    'src/pages/fields/checks-radios.vue': {
       routes:
-        | '/examples/readonly'
+        | '/fields/checks-radios'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/slots.vue': {
+    'src/pages/fields/date-pickers.vue': {
       routes:
-        | '/examples/slots'
+        | '/fields/date-pickers'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/tabs.vue': {
+    'src/pages/fields/dynamic.vue': {
       routes:
-        | '/examples/tabs'
+        | '/fields/dynamic'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/themes/Breeze.vue': {
+    'src/pages/fields/epic.vue': {
       routes:
-        | '/examples/themes/Breeze'
+        | '/fields/epic'
       views:
         | never
       pathParamNames:
         | never
     }
-    'src/pages/examples/themes/Fluid.vue': {
+    'src/pages/fields/file-input.vue': {
       routes:
-        | '/examples/themes/Fluid'
+        | '/fields/file-input'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/fields/file-upload.vue': {
+      routes:
+        | '/fields/file-upload'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/fields/selects.vue': {
+      routes:
+        | '/fields/selects'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/fields/text-inputs.vue': {
+      routes:
+        | '/fields/text-inputs'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/getting-started/installation.vue': {
+      routes:
+        | '/getting-started/installation'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/getting-started/quick-start.vue': {
+      routes:
+        | '/getting-started/quick-start'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/layout/accordion.vue': {
+      routes:
+        | '/layout/accordion'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/layout/grid.vue': {
+      routes:
+        | '/layout/grid'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/layout/tabs.vue': {
+      routes:
+        | '/layout/tabs'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/layout/themes.vue': {
+      routes:
+        | '/layout/themes'
       views:
         | never
       pathParamNames:
