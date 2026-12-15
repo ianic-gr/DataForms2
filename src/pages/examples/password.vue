@@ -1,46 +1,46 @@
 <script setup lang="ts">
-import type { FormApi } from "@/types";
+  import type { FormApi } from "@/types";
 
-interface PasswordDto {
-  password: string;
-  confirm_password: string;
-}
-const result = ref<PasswordDto | null>(null);
+  interface PasswordDto {
+    password: string;
+    confirm_password: string;
+  }
+  const result = ref<PasswordDto | null>(null);
 
-const api: FormApi<PasswordDto> = {
-  rows: [
-    {
-      input: [
-        {
-          password: {
-            type: "password",
-            options: {
-              label: "Password",
+  const api: FormApi<PasswordDto> = {
+    rows: [
+      {
+        input: [
+          {
+            password: {
+              type: "password",
+              options: {
+                label: "Password",
+              },
+              validation: "min:6|required|max:18",
             },
-            validation: "min:6|required|max:18",
-          },
-          confirm_password: {
-            type: "password",
-            options: {
-              label: "Confirm Password",
+            confirm_password: {
+              type: "password",
+              options: {
+                label: "Confirm Password",
+              },
+              validation: "min:6|required|max:18|confirmed:@password",
             },
-            validation: "min:6|required|max:18|confirmed:@password",
           },
-        },
-      ],
+        ],
+      },
+    ],
+    submit: {
+      options: {
+        text: "Submit",
+        color: "primary",
+      },
+      click: (formData) => {
+        console.log("FormData: ", formData);
+        result.value = JSON.parse(JSON.stringify(formData));
+      },
     },
-  ],
-  submit: {
-    options: {
-      text: "Submit",
-      color: "primary",
-    },
-    click: (formData) => {
-      console.log("FormData: ", formData);
-      result.value = JSON.parse(JSON.stringify(formData));
-    },
-  },
-};
+  };
 </script>
 
 <template>

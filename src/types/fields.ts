@@ -220,9 +220,11 @@ export type FieldDefinition<V = any, T = FormFields> =
 /**
  * A column: fields keyed by name, plus `_responsive` `v-col` breakpoint props.
  * With a DTO, the keys must be its field names and each field is typed with its value.
+ * Without one, values may be `undefined`: when columns with different keys are inferred
+ * (e.g. returned from `computed`), TypeScript adds the missing keys as `key?: undefined`.
  */
 export type FieldColumn<T = FormFields> =
   IsUntypedDto<T> extends true
     ? // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      Record<string, FieldDefinition<any, T> | ResponsiveProps> & { _responsive?: ResponsiveProps }
+      Record<string, FieldDefinition<any, T> | ResponsiveProps | undefined> & { _responsive?: ResponsiveProps }
     : { [K in FieldName<T>]?: FieldDefinition<T[K], T> } & { _responsive?: ResponsiveProps };

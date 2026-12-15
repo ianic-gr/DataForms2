@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import type { FormApi } from "@/types";
+  import type { FormApi } from "@/types";
 
-interface UploadsDto {
-  multipleFile: File[];
-  singleFile: File | null;
-}
+  interface UploadsDto {
+    multipleFile: File[];
+    singleFile: File | null;
+  }
   const multiplePreview = ref([
     {
       id: 14,
@@ -20,73 +20,75 @@ interface UploadsDto {
     },
   ]);
 
-  const api = computed((): FormApi<UploadsDto> => ({
-    rows: [
-      {
-        title: "Multiple File Upload",
-        input: [
-          {
-            multipleFile: {
-              type: "FileUpload",
-              options: {
-                label: "Files",
-                multiple: true,
-                filterByType: "image/*",
-                maxFileSize: 200 * 1024,
-              },
-              preview: multiplePreview.value,
+  const api = computed(
+    (): FormApi<UploadsDto> => ({
+      rows: [
+        {
+          title: "Multiple File Upload",
+          input: [
+            {
+              multipleFile: {
+                type: "FileUpload",
+                options: {
+                  label: "Files",
+                  multiple: true,
+                  filterByType: "image/*",
+                  maxFileSize: 200 * 1024,
+                },
+                preview: multiplePreview.value,
 
-              onDelete: (v) => {
-                multiplePreview.value = multiplePreview.value.filter((item) => {
-                  console.log(item.id, v.id);
-                  return item.id !== v.id;
-                });
-              },
-              validation: {
-                mimes: "image/*",
-              },
-            },
-          },
-        ],
-      },
-      {
-        title: "Single File Upload",
-        input: [
-          {
-            singleFile: {
-              type: "FileUpload",
-              options: {
-                label: "KML",
-                clearable: true,
-              },
-              preview: null,
-              validation: {
-                mimes: [
-                  "application/zip",
-                  "text/xml",
-                  "application/xml",
-                  "text/xsl",
-                  "application/vnd.google-earth.kml+xml",
-                  "application/vnd.google-earth.kmz",
-                ],
+                onDelete: (v) => {
+                  multiplePreview.value = multiplePreview.value.filter((item) => {
+                    console.log(item.id, v.id);
+                    return item.id !== v.id;
+                  });
+                },
+                validation: {
+                  mimes: "image/*",
+                },
               },
             },
-          },
-        ],
+          ],
+        },
+        {
+          title: "Single File Upload",
+          input: [
+            {
+              singleFile: {
+                type: "FileUpload",
+                options: {
+                  label: "KML",
+                  clearable: true,
+                },
+                preview: null,
+                validation: {
+                  mimes: [
+                    "application/zip",
+                    "text/xml",
+                    "application/xml",
+                    "text/xsl",
+                    "application/vnd.google-earth.kml+xml",
+                    "application/vnd.google-earth.kmz",
+                  ],
+                },
+              },
+            },
+          ],
+        },
+      ],
+      submit: {
+        options: {
+          text: "Upload",
+          color: "primary",
+          rounded: true,
+          prependIcon: "mdi-upload",
+        },
+        click(data) {
+          console.log("data: ", data);
+        },
       },
-    ],
-    submit: {
-      options: {
-        text: "Upload",
-        color: "primary",
-        rounded: true,
-        prependIcon: "mdi-upload",
-      },
-      click(data) {
-        console.log("data: ", data);
-      },
-    },
-  }));
+    })
+  );
 </script>
 
 <template>

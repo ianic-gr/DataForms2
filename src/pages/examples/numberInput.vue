@@ -1,37 +1,37 @@
 <script setup lang="ts">
-import type { FormApi } from "@/types";
+  import type { FormApi } from "@/types";
 
-interface NumberDto {
-  amount: number;
-}
-const result = ref<NumberDto | null>(null);
+  interface NumberDto {
+    amount: number;
+  }
+  const result = ref<NumberDto | null>(null);
 
-const api: FormApi<NumberDto> = {
-  rows: [
-    {
-      input: [
-        {
-          amount: {
-            type: "numberInput",
-            options: {
-              label: "Number",
+  const api: FormApi<NumberDto> = {
+    rows: [
+      {
+        input: [
+          {
+            amount: {
+              type: "numberInput",
+              options: {
+                label: "Number",
+              },
             },
           },
-        },
-      ],
+        ],
+      },
+    ],
+    submit: {
+      options: {
+        text: "Submit",
+        color: "primary",
+      },
+      click: (formData) => {
+        console.log("FormData: ", formData);
+        result.value = JSON.parse(JSON.stringify(formData));
+      },
     },
-  ],
-  submit: {
-    options: {
-      text: "Submit",
-      color: "primary",
-    },
-    click: (formData) => {
-      console.log("FormData: ", formData);
-      result.value = JSON.parse(JSON.stringify(formData));
-    },
-  },
-};
+  };
 </script>
 
 <template>

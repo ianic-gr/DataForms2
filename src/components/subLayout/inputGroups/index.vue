@@ -1,32 +1,18 @@
 <script setup lang="ts">
 import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
-import type { PropType } from "vue";
 import type { AnyRecord, SubLayoutItem } from "@/types";
 
 const { slots } = useSlotsPrepare();
 
-const props = defineProps({
-  item: {
-    type: [Array, Object] as PropType<SubLayoutItem>,
-    required: true,
-  },
-  options: {
-    type: Object as PropType<AnyRecord>,
-    default: () => {},
-  },
-  id: {
-    type: String,
-    required: true,
-  },
-  leaf: {
-    type: Number,
-    required: true,
-  },
-  tabKey: {
-    type: Number,
-    required: true,
-  },
-});
+interface Props {
+  item: SubLayoutItem;
+  options?: AnyRecord;
+  id: string;
+  leaf: number;
+  tabKey: number;
+}
+
+const props = defineProps<Props>();
 </script>
 
 <template>

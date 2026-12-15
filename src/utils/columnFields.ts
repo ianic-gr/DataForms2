@@ -5,7 +5,7 @@ export function columnFields(col: Column): InputSet {
   const fields: InputSet = {};
 
   Object.keys(col).forEach((key) => {
-    if (key.startsWith("_")) return;
+    if (key.startsWith("_") || col[key] === undefined) return;
     fields[key] = col[key] as InputSet[string];
   });
 

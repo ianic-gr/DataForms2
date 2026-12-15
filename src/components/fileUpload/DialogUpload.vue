@@ -1,16 +1,16 @@
 <script setup lang="ts">
-  import type { PropType } from "vue";
   import type { AnyRecord, DataformsPluginOptions, InputOptions, UploadedFile } from "@/types";
   import { v4 as uuidv4 } from "uuid";
   import { useI18n } from "vue-i18n";
 
   const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
-  const props = defineProps({
-    options: {
-      type: Object as PropType<InputOptions>,
-      default: () => {},
-    },
+  interface Props {
+    options?: InputOptions;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    options: () => ({}),
   });
 
   const emit = defineEmits<{ submitFiles: [files: UploadedFile[]] }>();

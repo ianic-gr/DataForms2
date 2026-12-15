@@ -1,6 +1,7 @@
 import type { Component } from "vue";
 import type { AnyRecord, MaybePromise } from "./common.js";
 import type { FieldColumn, FieldConditionals, FormFields } from "./fields.js";
+import type { VToolbarProps } from "vuetify/types";
 
 /**
  * The form definition types. Each takes the form's DTO `T`:
@@ -57,7 +58,7 @@ export interface TabsOptions {
   /** Default `false` (vertical tabs). */
   horizontal?: boolean;
   /** `v-toolbar` props. */
-  toolbar?: AnyRecord;
+  toolbar?: VToolbarProps;
   [prop: string]: unknown;
 }
 

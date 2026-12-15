@@ -1,16 +1,14 @@
 <script setup lang="ts">
-import type { PropType } from "vue";
 import type { Column, DataformsPluginOptions, InputConfig } from "@/types";
 import { useField } from "vee-validate";
 
 const dataformsPluginOptions = inject<DataformsPluginOptions>("dataformsPluginOptions");
 
-const props = defineProps({
-  item: {
-    type: Object as PropType<Column>,
-    required: true,
-  },
-});
+interface Props {
+  item: Column;
+}
+
+const props = defineProps<Props>();
 
 const key = Object.keys(props.item)[0];
 const itemValue = props.item[key] as InputConfig;

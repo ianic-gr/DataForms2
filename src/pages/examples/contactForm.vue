@@ -1,16 +1,16 @@
 <script setup lang="ts">
-import type { FormApi } from "@/types";
+  import type { FormApi } from "@/types";
 
-type Deadline = "normal_client" | "now" | "yesterday";
+  type Deadline = "normal_client" | "now" | "yesterday";
 
-interface ContactDto {
-  name: string;
-  email: string;
-  surname: string;
-  phone: string;
-  deadline: Deadline[];
-  comments: string;
-}
+  interface ContactDto {
+    name: string;
+    email: string;
+    surname: string;
+    phone: string;
+    deadline: Deadline[];
+    comments: string;
+  }
   const dataForm = ref();
   const binder = ref<Partial<ContactDto>>({});
   const result = ref<ContactDto | null>(null);

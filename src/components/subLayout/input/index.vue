@@ -1,27 +1,19 @@
 <script setup lang="ts">
-import type { PropType } from "vue";
 import type { Column, RowTheme } from "@/types";
 import { columnFields } from "@/utils/columnFields";
 
 const cols = ref<Column[] | null>(null);
 
-const props = defineProps({
-  items: {
-    type: Array as PropType<Column[]>,
-    default: () => [],
-  },
-  formId: {
-    type: String,
-    required: true,
-  },
-  theme: {
-    type: String as PropType<RowTheme>,
-    default: "Plain",
-  },
-  loading: {
-    type: Boolean,
-    default: false,
-  },
+interface Props {
+  items?: Column[];
+  formId: string;
+  theme?: RowTheme;
+  loading?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  items: () => [],
+  theme: "Plain",
 });
 
 //Manipulates the column attributes (for now apply the underscore rules (_responsive))

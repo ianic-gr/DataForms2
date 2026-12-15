@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  import type { PropType } from "vue";
   import type { AnyRecord, InputConfig, InputOptions, InputEvents } from "@/types";
   import { useInputEvents } from "@/composables/useInputEvents";
   import { useFieldType } from "@/composables/useFieldType";
@@ -8,27 +7,19 @@
 
   defineOptions({ inheritAttrs: false });
 
-  const props = defineProps({
-    input: {
-      type: Object as PropType<InputConfig>,
-      default: () => ({}),
-    },
-    inputKey: {
-      type: String,
-      default: "",
-    },
-    options: {
-      type: Object as PropType<InputOptions>,
-      default: () => ({}),
-    },
-    formId: {
-      required: true,
-      type: String,
-    },
-    events: {
-      type: Object as PropType<InputEvents>,
-      default: () => ({}),
-    },
+  interface Props {
+    input?: InputConfig;
+    inputKey?: string;
+    options?: InputOptions;
+    formId: string;
+    events?: InputEvents;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    input: () => ({}),
+    inputKey: "",
+    options: () => ({}),
+    events: () => ({}),
   });
 
   const { field: fieldValue } = useFieldType(props);

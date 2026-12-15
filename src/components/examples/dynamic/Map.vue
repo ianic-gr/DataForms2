@@ -1,27 +1,19 @@
 <script setup lang="ts">
 import type { DataformsStore } from "@/stores/dataFormsStore";
-import type { PropType } from "vue";
 import type { Column, FormState } from "@/types";
 
 // Leaflet is loaded at runtime from a CDN (see installMap), so it is only available as a global.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 declare const L: any;
 
-const props = defineProps({
-  id: {
-    required: true,
-    type: String,
-  },
-  fields: {
-    type: Array as PropType<Column[]>,
-    default: () => {
-      return [];
-    },
-  },
-  active: {
-    type: Boolean,
-    default: false,
-  },
+interface Props {
+  id: string;
+  fields?: Column[];
+  active?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), {
+  fields: () => [],
 });
 
 const store = inject<DataformsStore>("dataformsStore")!;

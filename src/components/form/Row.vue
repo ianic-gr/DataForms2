@@ -2,7 +2,7 @@
   import { isObject } from "@vuetify/v0/utilities";
   import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
   import { useConditionals } from "@/composables/useConditionals";
-  import type { Component, PropType } from "vue";
+  import type { Component } from "vue";
   import type { FormRow, RowSet } from "@/types";
 
   const Plain = defineAsyncComponent(() => import("@/components/theme/Plain.vue"));
@@ -10,20 +10,13 @@
   const Breeze = defineAsyncComponent(() => import("@/components/theme/Breeze.vue"));
   const Card = defineAsyncComponent(() => import("@/components/theme/Card.vue"));
 
-  const props = defineProps({
-    row: {
-      type: Object as PropType<FormRow>,
-      required: true,
-    },
-    id: {
-      type: String,
-      required: true,
-    },
-    loading: {
-      type: Boolean,
-      required: true,
-    },
-  });
+  interface Props {
+    row: FormRow;
+    id: string;
+    loading: boolean;
+  }
+
+  const props = defineProps<Props>();
 
   const { slots, subLayoutSlots } = useSlotsPrepare();
   const { showOnConditions } = useConditionals(props.id);

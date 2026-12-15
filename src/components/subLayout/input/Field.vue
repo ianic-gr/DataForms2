@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  import type { PropType } from "vue";
   import type { Column, DataformsPluginOptions, InputConfig, RowTheme } from "@/types";
   import { useConditionals } from "@/composables/useConditionals";
   import { useInputFieldComponents } from "@/composables/useInputFieldComponents";
@@ -9,31 +8,17 @@
 
   const types = useInputFieldComponents();
 
-  const props = defineProps({
-    input: {
-      type: Object as PropType<InputConfig>,
-      required: true,
-    },
-    inputKey: {
-      type: String,
-      required: true,
-    },
-    items: {
-      type: Array as PropType<Column[]>,
-      default: () => [],
-    },
-    formId: {
-      type: String,
-      required: true,
-    },
-    theme: {
-      type: String as PropType<RowTheme>,
-      required: true,
-    },
-    loading: {
-      type: Boolean,
-      default: false,
-    },
+  interface Props {
+    input: InputConfig;
+    inputKey: string;
+    items?: Column[];
+    formId: string;
+    theme: RowTheme;
+    loading?: boolean;
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    items: () => [],
   });
 
   const { showOnConditions } = useConditionals(props.formId);
