@@ -29,7 +29,7 @@
     { name: "conditionals", type: "Conditional[]", description: "Show the field only when the conditions match." },
     { name: "tooltip", type: "object", description: "Props of a `v-tooltip` on an info icon after the input, e.g. `{ text, location }`." },
     { name: "appendInner", type: "{ component, options?, text?, onClick? }", description: "A component in the `append` slot (ignored with `tooltip`)." },
-    { name: "appendOuter", type: "{ component, options?, text? }", description: "A component in the `append-outer` slot." },
+    { name: "appendOuter", type: "{ component, options?, text? }", description: "A component in the `append` slot, after the tooltip or `appendInner`." },
     { name: "events", type: "{ onChange?, onSelect?, onBlur?, onClick?, onDelete? }", description: "Callbacks; also bound with `v-on` to the Vuetify component." },
     { name: "itemSlots", type: "{ slot, template }[]", description: "Forward a Vuetify slot of the input to a named slot of `<DataForm>`." },
     { name: "component", type: "Component", description: "`type: \"dynamic\"` only." },

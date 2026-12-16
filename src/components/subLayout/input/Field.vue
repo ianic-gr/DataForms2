@@ -31,8 +31,12 @@
 
   const isRequired = computed(() => {
     const validation = props.input?.validation;
+    if (!validation || props.input?.readOnly) return false;
 
-    return typeof validation === "string" && validation?.includes("required") && !props.input?.readOnly;
+    // String rules ("required|email") or object rules ({ required: true }).
+    if (typeof validation === "string") return validation.includes("required");
+
+    return Object.entries(validation).some(([rule, value]) => rule.includes("required") && value !== false && value != null);
   });
 
   const label = computed(() => {
@@ -45,13 +49,9 @@
     let _label = label.value;
 
     if (props.theme === "Fluid") {
-      const checkType =
-        typeof props.input.type === "undefined" ||
-        props.input.type === "textField" ||
-        props.input.type === "textArea" ||
-        props.input.type === "checkBoxes" ||
-        props.input.type === "selects" ||
-        props.input.type === "selectsAutocomplete";
+      // Matched like the component lookup below: case-insensitive, textField when unset.
+      const type = normalizeString(props.input.type ?? "textField");
+      const checkType = ["textfield", "textarea", "checkboxes", "selects", "autocomplete"].includes(type);
 
       if (checkType) {
         _label = "---";
@@ -168,8 +168,13 @@
           >
             <slot :name="inputSlot.template" v-bind="slotProps" />
           </template>
-          <template v-if="input.tooltip" #append>
-            <div class="text-center d-flex align-center justify-space-around" style="cursor: pointer">
+          <!-- Vuetify 3 has no `append-outer` slot: appendOuter renders after the tooltip / appendInner in `append`. -->
+          <template v-if="input.tooltip || input.appendInner || input.appendOuter" #append>
+            <div
+              v-if="input.tooltip"
+              class="text-center d-flex align-center justify-space-around"
+              style="cursor: pointer"
+            >
               <v-tooltip v-bind="input.tooltip">
                 <template #activator="{ props }">
                   <div v-bind="props">
@@ -178,9 +183,11 @@
                 </template>
               </v-tooltip>
             </div>
-          </template>
-          <template v-else-if="input.appendInner" #append>
-            <div class="text-center d-flex align-center justify-space-around" style="cursor: pointer">
+            <div
+              v-else-if="input.appendInner"
+              class="text-center d-flex align-center justify-space-around"
+              style="cursor: pointer"
+            >
               <component
                 :is="input.appendInner.component"
                 v-bind="input.appendInner.options"
@@ -189,12 +196,11 @@
                 {{ input.appendInner.text }}
               </component>
             </div>
-          </template>
-          <template v-if="input.appendOuter" #append-outer>
-            <div class="text-center d-flex align-center justify-space-around" style="cursor: pointer" />
-            <component :is="input.appendOuter.component" v-bind="input.appendOuter.options">
-              {{ input.appendOuter.text }}
-            </component>
+            <div v-if="input.appendOuter" class="text-center d-flex align-center justify-space-around">
+              <component :is="input.appendOuter.component" v-bind="input.appendOuter.options">
+                {{ input.appendOuter.text }}
+              </component>
+            </div>
           </template>
         </component>
         <div v-else>

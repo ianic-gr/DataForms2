@@ -1,6 +1,6 @@
 {
   "name": "@ianicdev/dataforms2",
-  "version": "1.20.0",
+  "version": "1.20.1",
   "type": "module",
   "types": "./lib/index.d.ts",
   "homepage": "https://ianic-gr.github.io/DataForms2/",
@@ -84,6 +84,7 @@
     "@vue/tsconfig": "^0.9.1",
     "cross-env": "^10.1.0",
     "eslint": "^10.17.0",
+    "eslint-config-vuetify": "^4.7.2",
     "eslint-plugin-vue": "^10.13.0",
     "gh-pages": "^6.3.0",
     "sass": "^1.109.0",

@@ -92,7 +92,7 @@
       <template #default>
         <v-card>
           <v-card-text class="pa-0">
-            <v-tabs v-model="pickerTab" dark grow>
+            <v-tabs v-model="pickerTab" grow>
               <v-tab value="date"> DATE </v-tab>
               <v-tab value="time"> TIME </v-tab>
             </v-tabs>

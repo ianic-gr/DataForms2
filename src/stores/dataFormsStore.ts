@@ -16,20 +16,26 @@ export const useDataformsStore = defineStore("dataforms", () => {
     });
   };
 
-  const isFormValid = (formId: string) => {
-    const { valid } = forms.value.find((form) => {
-      return form.id === formId;
-    })!;
+  // The <DataForm> instance that registered each form id. Kept out of the reactive state.
+  const owners = new Map<string, symbol>();
 
-    return valid;
+  const isFormValid = (formId: string) => {
+    return getCurrentForm(formId)?.valid ?? false;
   };
 
-  const addForm = ({ form_id, locale, locale_strings }: AddFormPayload) => {
-    const formExists = forms.value.some((form) => form.id === form_id);
+  /**
+   * Registers a form. With an `owner`, a form already registered under the same id by
+   * another instance is replaced with fresh state (e.g. the next page's form mounting
+   * before the previous one unmounts during a route transition).
+   */
+  const addForm = ({ form_id, locale, locale_strings, owner }: AddFormPayload) => {
+    const formIndex = forms.value.findIndex((form) => form.id === form_id);
 
-    if (formExists) return;
+    if (formIndex !== -1 && (!owner || owners.get(form_id) === owner)) {
+      return;
+    }
 
-    forms.value.push({
+    const state: FormState = {
       id: form_id,
       valid: false,
       fields: {},
@@ -38,32 +44,53 @@ export const useDataformsStore = defineStore("dataforms", () => {
       locale,
       locale_strings,
       unsaved: false,
-    });
+    };
+
+    if (formIndex === -1) {
+      forms.value.push(state);
+    } else {
+      forms.value[formIndex] = state;
+    }
+
+    if (owner) {
+      owners.set(form_id, owner);
+    } else {
+      owners.delete(form_id);
+    }
   };
 
-  const removeForm = (form_id: string) => {
+  /** Removes a form. With an `owner`, only if that instance still owns the id. */
+  const removeForm = (form_id: string, owner?: symbol) => {
+    if (owner && owners.has(form_id) && owners.get(form_id) !== owner) {
+      return;
+    }
+
     const formIndex = forms.value.findIndex((form) => form.id === form_id);
     if (formIndex !== -1) {
       forms.value.splice(formIndex, 1);
     }
+    owners.delete(form_id);
   };
 
   const makeFormValid = (formId: string) => {
-    forms.value.find((form) => {
-      return form.id === formId;
-    })!.valid = true;
+    const form = getCurrentForm(formId);
+    if (form) {
+      form.valid = true;
+    }
   };
 
   const makeFormInvalid = (formId: string) => {
-    forms.value.find((form) => {
-      return form.id === formId;
-    })!.valid = false;
+    const form = getCurrentForm(formId);
+    if (form) {
+      form.valid = false;
+    }
   };
 
   const setFormErrors = (payload: FormErrorsPayload) => {
-    forms.value.find((form) => {
-      return form.id === payload.formId;
-    })!.errors = payload.errors;
+    const form = getCurrentForm(payload.formId);
+    if (form) {
+      form.errors = payload.errors;
+    }
   };
 
   const addInput = (formID: string, key: string, input: InputConfig) => {

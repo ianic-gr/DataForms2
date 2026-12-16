@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { useLeafValidation } from "@/composables/useLeafValidation";
 import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
-import type { AnyRecord, SubLayoutItem } from "@/types";
+import type { AnyRecord, RowTheme, SubLayoutItem } from "@/types";
 
 interface Props {
   items?: SubLayoutItem[];
   options?: AnyRecord;
   id: string;
+  loading?: boolean;
+  theme?: RowTheme;
 }
 
 const props = withDefaults(defineProps<Props>(), {

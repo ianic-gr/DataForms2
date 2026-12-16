@@ -37,6 +37,6 @@
     <v-btn v-for="code in ['en', 'el', 'de', 'pt']" :key="code" :value="code">{{ code }}</v-btn>
   </v-btn-toggle>
 
-  <!-- validation messages follow the `locale` prop; the key remounts the form when it changes -->
-  <DataForm id="locale-example" :key="locale" :api="api" :locale="locale" />
+  <!-- validation messages follow the `locale` prop, also when it changes -->
+  <DataForm id="locale-example" :api="api" :locale="locale" />
 </template>

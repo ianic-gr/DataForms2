@@ -71,6 +71,10 @@
 
   const { getCurrentForm, addForm, removeForm, makeFormValid, makeFormInvalid, setFormErrors } = dataformsStore;
 
+  // Identifies this instance in the store, so that unmounting another <DataForm> with the
+  // same id (e.g. during a route transition) cannot remove this form's state.
+  const formOwner = Symbol(props.id);
+
   const vFormRef = ref<{ $el: HTMLElement } | null>(null);
   const loading = ref(false);
   const submitOK = ref(false);
@@ -125,7 +129,8 @@
 
   const scrollToError = () => {
     const vFormEL = vFormRef.value?.$el;
-    const el = vFormEL?.querySelector(".v-input--error:first-of-type");
+    // The first field with an error, in page order.
+    const el = vFormEL?.querySelector(".v-input--error");
 
     if (el) {
       const yOffset = -200;
@@ -134,7 +139,7 @@
     }
   };
 
-  const { handleSubmit, setFieldError } = useForm();
+  const { handleSubmit, setFieldError, errors, validateField } = useForm();
 
   const submit: DataFormExposed["submit"] = async (softSubmit = false, forceSubmitSuccess = false) => {
     let validateStatus = false;
@@ -192,7 +197,8 @@
   const validateOnly = () => submit(true);
 
   const submitSuccess = async () => {
-    const theForm = getCurrentForm(props.id) as FormState;
+    const theForm = getCurrentForm(props.id);
+    if (!theForm) return;
 
     const cleanedData: FormFields = Object.fromEntries(
       Object.entries(theForm.fields).filter(([key]) => !theForm.inputs[key]?.readOnly)
@@ -272,6 +278,23 @@
     }
   };
 
+  // Follow `locale` changes without remounting: reload the validation messages and
+  // regenerate the errors that are showing. External (`validation`) errors are left as set.
+  watch(
+    () => props.locale,
+    async (locale) => {
+      if (theForm.value) theForm.value.locale = locale;
+
+      await loadLocale(locale);
+
+      const external = validation.value as Record<string, string | null | undefined>;
+
+      for (const field of Object.keys(errors.value)) {
+        if (external[field] == null) validateField(field);
+      }
+    }
+  );
+
   watch(theForm, async () => {
     await nextTick();
     initFormValuesFn();
@@ -282,6 +305,7 @@
       form_id: props.id,
       locale: props.locale,
       locale_strings: props.localeStrings,
+      owner: formOwner,
     });
 
     await nextTick();
@@ -295,7 +319,7 @@
 
   onBeforeUnmount(() => {
     window.removeEventListener("beforeunload", leaveAlertWhenDataChanges);
-    removeForm(props.id);
+    removeForm(props.id, formOwner);
   });
 
   provide("dataformsStore", dataformsStore);

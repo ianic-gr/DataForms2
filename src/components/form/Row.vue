@@ -61,7 +61,13 @@
     </v-col>
     <slot name="rowSlot" />
     <v-col v-if="row.accordion" cols="12">
-      <SubLayoutAccordion :id="id" :items="row.accordion.items" :options="row.accordion.options">
+      <SubLayoutAccordion
+        :id="id"
+        :items="row.accordion.items"
+        :loading="loading"
+        :options="row.accordion.options"
+        :theme="row.theme"
+      >
         <template
           v-for="(inputSlot, inputSlotKey) in subLayoutSlots(row.accordion.items)"
           :key="inputSlotKey"
@@ -72,7 +78,7 @@
       </SubLayoutAccordion>
     </v-col>
     <v-col v-if="row.tabs" cols="12">
-      <SubLayoutTabs :id="id" :items="row.tabs.items" :options="row.tabs.options">
+      <SubLayoutTabs :id="id" :items="row.tabs.items" :loading="loading" :options="row.tabs.options" :theme="row.theme">
         <template
           v-for="(inputSlot, inputSlotKey) in subLayoutSlots(row.tabs.items)"
           :key="inputSlotKey"

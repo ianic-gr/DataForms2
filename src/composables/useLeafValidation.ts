@@ -23,9 +23,9 @@ export function useLeafValidation(props: SubLayoutProps) {
       // Bigger leaf number to force retoggle.
       formLeaves.value[formID] = 9999;
 
-      props.items.forEach((item, key) => {
-        const fields = getCurrentForm(formID)!.errors;
+      const fields = getCurrentForm(formID)?.errors ?? {};
 
+      props.items.forEach((item, key) => {
         // Input fields and dynamic component input fields
         const inputGroupsFields = item.inputGroups?.flatMap((inputGroup) => {
           return [...(inputGroup?.input ?? []), ...(inputGroup?.dynamic?.fields ?? [])];

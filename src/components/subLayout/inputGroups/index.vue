@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useSlotsPrepare } from "@/composables/useSlotsPrepare";
-import type { AnyRecord, SubLayoutItem } from "@/types";
+import type { AnyRecord, RowTheme, SubLayoutItem } from "@/types";
 
 const { slots } = useSlotsPrepare();
 
@@ -10,6 +10,8 @@ interface Props {
   id: string;
   leaf: number;
   tabKey: number;
+  loading?: boolean;
+  theme?: RowTheme;
 }
 
 const props = defineProps<Props>();

@@ -33,7 +33,8 @@ const i18n = createI18n({
     <DocsHeading>Validation messages</DocsHeading>
     <p>
       Validation messages come from <code>@vee-validate/i18n</code> in the form's <code>locale</code> prop:
-      <code>en</code>, <code>el</code>, <code>de</code> or <code>pt</code>.
+      <code>en</code>, <code>el</code>, <code>de</code> or <code>pt</code>. Changing the prop switches them in place:
+      errors already showing are regenerated.
     </p>
 
     <DocsExample file="features/i18n/locale">

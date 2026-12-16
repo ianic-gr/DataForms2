@@ -294,7 +294,7 @@ A **column** is an object whose keys are the field names (these become the keys 
 | `conditionals` | `Conditional[]`                                   | Show the field only when the conditions match.                                                                               |
 | `tooltip`      | `object`                                          | Props for a `v-tooltip` shown on an info icon after the input, e.g. `{ text: "Help", location: "bottom" }`.                |
 | `appendInner`  | `{ component, options?, text?, onClick? }`        | Render a component in the `append` slot (ignored when `tooltip` is set).                                                     |
-| `appendOuter`  | `{ component, options?, text? }`                  | Render a component in the `append-outer` slot.                                                                               |
+| `appendOuter`  | `{ component, options?, text? }`                  | Render a component in the `append` slot, after the tooltip or `appendInner`.                                                 |
 | `events`       | `{ onChange?, onSelect?, onBlur?, onClick?, onDelete? }` | Callbacks. `onChange(value)` fires on every value change; all handlers are also bound with `v-on` to the Vuetify component. |
 | `itemSlots`    | `{ slot: string, template: string }[]`            | Forward a Vuetify slot (`slot`) of this input to a named slot on `<DataForm>` (`template`). See [Slots](#slots).             |
 | `component`    | `Component`                                       | Only for `type: "dynamic"`.                                                                                                  |
@@ -625,7 +625,7 @@ There are two independent sets of strings:
    ```
 
 2. **Validation messages** (`required`, `email`, …) come from `@vee-validate/i18n` and follow the form's **`locale` prop**
-   (`en`, `el`, `de`, `pt`).
+   (`en`, `el`, `de`, `pt`). Changing the prop switches them in place: errors already showing are regenerated.
 
 ---
 

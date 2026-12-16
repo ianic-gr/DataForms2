@@ -84,6 +84,8 @@ export interface AddFormPayload {
   form_id: string;
   locale?: string;
   locale_strings?: AnyRecord;
+  /** Identifies the `<DataForm>` instance that registers the form; see `removeForm`. */
+  owner?: symbol;
 }
 
 export interface FormErrorsPayload {

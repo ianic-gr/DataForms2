@@ -5,6 +5,23 @@ All notable changes to `@ianicdev/dataforms2` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions not listed were published without changes worth noting.
 
+## [1.20.1] - 2026-12-16
+
+### Changed
+
+- Tabs are vertical by default, as documented. The `horizontal` option had no effect before, so tabs always rendered horizontally: set `horizontal: true` to keep them that way.
+- Changing the `locale` prop of `<DataForm>` switches the validation messages in place, without remounting the form. Errors already showing are regenerated.
+
+### Fixed
+
+- Fields inside tabs and accordions are disabled while the form is loading, and follow the row's `theme`.
+- `appendOuter` is rendered, in the `append` slot after the tooltip or `appendInner`.
+- The required `*` marker shows for object validation rules, such as `{ required: true }`.
+- Fluid theme labels for `autocomplete` fields, and for field types written in a different case.
+- The tabs toolbar header renders in the dark theme.
+- Scrolling to the first error after a failed submit.
+- A form that mounts while another form with the same `id` is still mounted (e.g. during a route transition) keeps its state when the other one unmounts, and the store no longer throws for a removed form.
+
 ## [1.20.0] - 2026-12-15
 
 ### Added
