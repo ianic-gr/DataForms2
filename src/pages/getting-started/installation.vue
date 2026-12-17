@@ -75,8 +75,10 @@ export default defineI18nConfig(() => ({
     <DocsApiTable :rows="requirements" name-header="Package" type-header="Version" no-default />
 
     <DocsAlert type="warning" title="One copy of each">
-      They are listed as <code>dependencies</code>, so npm installs them, but you <strong>must still register Vuetify,
-      Pinia and vue-i18n on your app</strong>, and your app must resolve a single copy of each.
+      <code>vue</code>, <code>vuetify</code>, <code>pinia</code> and <code>vue-i18n</code> are
+      <strong>peer dependencies</strong>: install them in your app and register Vuetify, Pinia and vue-i18n on it.
+      DataForms2 then uses your app's copy, so your Vuetify defaults, theme and icons reach the forms. Your app must
+      resolve a single copy of each.
     </DocsAlert>
 
     <DocsHeading>Install</DocsHeading>

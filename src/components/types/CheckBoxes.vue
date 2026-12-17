@@ -26,7 +26,7 @@
 
   const { field: fieldValue } = useFieldType(props);
 
-  const { value: fieldModel, errorMessage } = useField(props.inputKey, !props.input.readOnly ? props.input.validation : "", {
+  const { value: fieldModel, errorMessage } = useField(props.inputKey, props.input.readOnly ? "" : props.input.validation, {
     initialValue: props.options.default,
   });
 
@@ -34,7 +34,9 @@
 
   const fieldReturn = defineModel<unknown>("return");
 
-  const currentTheme = computed(() => props.options.theme ?? props.theme);
+  const rowTheme = inject<Ref<string> | undefined>("dataformsRowTheme", undefined);
+
+  const currentTheme = computed(() => props.options.theme ?? rowTheme?.value ?? props.theme);
   const checkboxItems = computed(() => props.options.items || []);
 
   const labelFor = (value: unknown) => {
@@ -42,7 +44,7 @@
     return selected ? optionLabel(selected) : value;
   };
 
-  const toReturnValue = (v: unknown) => (Array.isArray(v) ? v.map(labelFor) : labelFor(v));
+  const toReturnValue = (v: unknown) => (Array.isArray(v) ? v.map((item) => labelFor(item)) : labelFor(v));
 
   watch(
     fieldValue,
@@ -71,9 +73,9 @@
       :key="i"
       v-model="fieldValue"
       v-bind="{ ...$attrs, ...(options as AnyRecord) }"
+      :error-messages="errorMessage"
       :label="optionLabel(checkb)"
       :value="optionValue(checkb)"
-      :error-messages="errorMessage"
       v-on="events"
     >
       <template v-for="(inputSlot, inputSlotKey) in input.itemSlots" :key="inputSlotKey" #[inputSlot.slot]="slotProps">

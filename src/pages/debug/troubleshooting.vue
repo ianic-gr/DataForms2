@@ -8,6 +8,7 @@
     { name: "Icons are empty squares", description: "Import `@mdi/font/css/materialdesignicons.css` or override the icons in the [plugin options](/api/plugin-options)." },
     { name: "Inputs render unstyled", description: "Import `vuetify/styles` and `@ianicdev/dataforms2/styles.css`." },
     { name: "No app theme, inject() warnings or “multiple Vue copies”", description: "The app loads two copies of `vue` / `vuetify` / `pinia` (common with `npm link`). Add `resolve: { dedupe: [\"vue\", \"vuetify\", \"pinia\", \"vue-i18n\"] }` to the app's Vite config." },
+    { name: "Fields ignore the defaults of createVuetify()", description: "Update to 1.21.0 or later, and check that `npm ls vuetify` shows a single copy. In Breeze and Fluid rows, the theme's `variant` (and Fluid's `density` / `singleLine`) replace yours: set them in the field's `options`. See [Themes](/layout/themes)." },
     { name: "Two forms share values", description: "Give each `<DataForm>` a unique `id`." },
     { name: "Cannot find component type: X", description: "Check the spelling of `type`. See the [field types](/api/form-definition)." },
     { name: "Fields inside a tab don't open on error", description: "List the fields rendered by a `dynamic` component in `dynamic.fields`." },

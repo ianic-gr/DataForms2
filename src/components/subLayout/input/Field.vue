@@ -42,7 +42,7 @@
   const label = computed(() => {
     const decorator = !["Breeze", "Fluid"].includes(props.theme) && isRequired.value ? " *" : "";
 
-    return props.input?.options?.label !== false ? `${props.input?.options?.label || props.inputKey}${decorator}` : false;
+    return props.input?.options?.label === false ? false : `${props.input?.options?.label || props.inputKey}${decorator}`;
   });
 
   const inputLabel = computed(() => {
@@ -65,28 +65,43 @@
     return _label;
   });
 
-  const themeOptions = computed(() => {
-    let variant = "filled";
-    let density = "default";
-    let singleLine = false;
+  // The row theme for field types that need it (e.g. CheckBoxes); not passed in `options`, as
+  // `theme` would reach the Vuetify component and be read as a Vuetify theme name.
+  provide(
+    "dataformsRowTheme",
+    computed(() => props.theme)
+  );
 
-    const color = props.input.type && props.input.type.toLowerCase() === "fileupload" ? "" : "primary";
+  const textInputComponents = [
+    "VTextField",
+    "VTextarea",
+    "VSelect",
+    "VAutocomplete",
+    "VCombobox",
+    "VFileInput",
+    "VNumberInput",
+    "VDateInput",
+  ];
+  const selectionComponents = ["VCheckbox", "VRadioGroup", "VSwitch"];
 
-    if (props.theme === "Fluid" || props.theme === "Breeze") {
-      variant = "outlined";
-    }
+  // The look of a theme, given as Vuetify defaults rather than props: props set in
+  // `input.options` still win, and the host app's other defaults still apply.
+  const themeDefaults = computed(() => {
+    let textInput: Record<string, unknown> | undefined;
+    let selection: Record<string, unknown> | undefined;
 
     if (props.theme === "Fluid") {
-      density = "compact";
-      singleLine = true;
+      textInput = { variant: "outlined", density: "compact", singleLine: true };
+      selection = { density: "compact" };
+    } else if (props.theme === "Breeze") {
+      textInput = { variant: "outlined" };
     }
 
+    if (!textInput) return;
+
     return {
-      variant,
-      density,
-      singleLine,
-      color,
-      theme: props.theme,
+      ...Object.fromEntries(textInputComponents.map((name) => [name, textInput])),
+      ...(selection ? Object.fromEntries(selectionComponents.map((name) => [name, selection])) : {}),
     };
   });
 
@@ -107,10 +122,10 @@
 <template>
   <v-row
     v-if="showOnConditions(input.conditionals)"
+    class="input-field-row"
     :class="{
       'd-none': input?.visible === false,
     }"
-    class="input-field-row"
   >
     <v-col v-if="hasLabelTitle" style="max-width: 165px">
       <v-label :style="theme === 'Fluid' ? 'font-size: 0.8125rem;font-weight: 500;text-wrap: wrap' : 'text-wrap: wrap'">
@@ -132,7 +147,7 @@
           <v-icon v-if="input.options?.prependIcon" class="me-4">
             {{ input.options?.prependIcon }}
           </v-icon>
-          <v-card class="w-100" variant="tonal" min-height="59">
+          <v-card class="w-100" min-height="59" variant="tonal">
             <v-card-text class="py-2">
               <div>
                 <small>{{ input?.options?.label || inputKey }}</small>
@@ -141,68 +156,64 @@
             </v-card-text>
           </v-card>
         </div>
-        <component
-          :is="inputTypeComponent.component"
-          v-if="inputTypeComponent"
-          v-show="!input.readOnly"
-          v-model:return="fieldReturn"
-          :class="`dataforms-field dataforms-${inputTypeComponent.key}--${formId}_${inputKey} dataforms-${inputTypeComponent.key}--${formId} dataforms-${inputTypeComponent.key}--${inputKey}`"
-          :input="input"
-          :form-id="formId"
-          :input-key="inputKey"
-          :name="`${formId}_${inputKey}`"
-          autocomplete="off"
-          :options="{
-            ...themeOptions,
-            ...input.options,
-            label: inputLabel,
-          }"
-          :events="input.events"
-          :disabled="loading"
-          :loading-indicator="loading"
-        >
-          <template
-            v-for="(inputSlot, inputSlotKey) in input.itemSlots"
-            :key="inputSlotKey"
-            #[inputSlot.template]="slotProps"
+        <v-defaults-provider v-if="inputTypeComponent" :defaults="themeDefaults" :disabled="!themeDefaults">
+          <component
+            :is="inputTypeComponent.component"
+            v-show="!input.readOnly"
+            v-model:return="fieldReturn"
+            autocomplete="off"
+            :class="`dataforms-field dataforms-${inputTypeComponent.key}--${formId}_${inputKey} dataforms-${inputTypeComponent.key}--${formId} dataforms-${inputTypeComponent.key}--${inputKey}`"
+            :disabled="loading"
+            :events="input.events"
+            :form-id="formId"
+            :input="input"
+            :input-key="inputKey"
+            :loading-indicator="loading"
+            :name="`${formId}_${inputKey}`"
+            :options="{
+              ...input.options,
+              label: inputLabel,
+            }"
           >
-            <slot :name="inputSlot.template" v-bind="slotProps" />
-          </template>
-          <!-- Vuetify 3 has no `append-outer` slot: appendOuter renders after the tooltip / appendInner in `append`. -->
-          <template v-if="input.tooltip || input.appendInner || input.appendOuter" #append>
-            <div
-              v-if="input.tooltip"
-              class="text-center d-flex align-center justify-space-around"
-              style="cursor: pointer"
+            <template
+              v-for="(inputSlot, inputSlotKey) in input.itemSlots"
+              :key="inputSlotKey"
+              #[inputSlot.template]="slotProps"
             >
-              <v-tooltip v-bind="input.tooltip">
-                <template #activator="{ props }">
-                  <div v-bind="props">
-                    <v-icon color="primary" :icon="dataformsPluginOptions?.icons.information" />
-                  </div>
-                </template>
-              </v-tooltip>
-            </div>
-            <div
-              v-else-if="input.appendInner"
-              class="text-center d-flex align-center justify-space-around"
-              style="cursor: pointer"
-            >
-              <component
-                :is="input.appendInner.component"
-                v-bind="input.appendInner.options"
-                @click="input.appendInner.onClick"
+              <slot :name="inputSlot.template" v-bind="slotProps" />
+            </template>
+            <!-- Vuetify 3 has no `append-outer` slot: appendOuter renders after the tooltip / appendInner in `append`. -->
+            <template v-if="input.tooltip || input.appendInner || input.appendOuter" #append>
+              <div v-if="input.tooltip" class="text-center d-flex align-center justify-space-around" style="cursor: pointer">
+                <v-tooltip v-bind="input.tooltip">
+                  <template #activator="{ props: tooltipProps }">
+                    <div v-bind="tooltipProps">
+                      <v-icon color="primary" :icon="dataformsPluginOptions?.icons.information" />
+                    </div>
+                  </template>
+                </v-tooltip>
+              </div>
+              <div
+                v-else-if="input.appendInner"
+                class="text-center d-flex align-center justify-space-around"
+                style="cursor: pointer"
               >
-                {{ input.appendInner.text }}
-              </component>
-            </div>
-            <div v-if="input.appendOuter" class="text-center d-flex align-center justify-space-around">
-              <component :is="input.appendOuter.component" v-bind="input.appendOuter.options">
-                {{ input.appendOuter.text }}
-              </component>
-            </div>
-          </template>
-        </component>
+                <component
+                  :is="input.appendInner.component"
+                  v-bind="input.appendInner.options"
+                  @click="input.appendInner.onClick"
+                >
+                  {{ input.appendInner.text }}
+                </component>
+              </div>
+              <div v-if="input.appendOuter" class="text-center d-flex align-center justify-space-around">
+                <component :is="input.appendOuter.component" v-bind="input.appendOuter.options">
+                  {{ input.appendOuter.text }}
+                </component>
+              </div>
+            </template>
+          </component>
+        </v-defaults-provider>
         <div v-else>
           Cannot find component type: <b>{{ input?.type ?? "textField" }}</b>
         </div>

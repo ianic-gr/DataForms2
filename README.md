@@ -78,8 +78,9 @@ DataForms2 does **not** bundle these libraries. Your host app must provide and i
 | `moment`    | `^2.30` | Date parsing/formatting in the date pickers                      |
 | `@mdi/font` | `^7`    | Default icons (`mdi-*`). Optional if you override every icon.    |
 
-> These are listed as `dependencies`, so npm installs them, but you **must still register Vuetify, Pinia and vue-i18n on
-> your app** (see below). Make sure your app resolves to a single copy of each (see
+> `vue`, `vuetify`, `pinia` and `vue-i18n` are **peer dependencies**: install them in your app and register Vuetify,
+> Pinia and vue-i18n on it (see below). DataForms2 then uses your app's copy, so your Vuetify defaults, theme and icons
+> reach the forms. `moment` is installed with DataForms2. Make sure your app resolves to a single copy of each (see
 > [Troubleshooting](#troubleshooting)).
 
 ---
@@ -635,10 +636,25 @@ Set `theme` per row:
 
 | Theme    | Look                                                                                       |
 | -------- | ------------------------------------------------------------------------------------------ |
-| `Plain`  | Default. Filled inputs, `*` appended to required labels, row `title` as `<h2>`.           |
+| `Plain`  | Default. Inputs as your Vuetify defaults set them, `*` appended to required labels, row `title` as `<h2>`. |
 | `Card`   | Like Plain, wrapped in a `v-card`; `row.options` are passed to the card.                  |
 | `Breeze` | Outlined inputs with an uppercase label above each field.                                 |
 | `Fluid`  | Compact, outlined, single-line inputs with the label in a fixed-width column on the left. |
+
+Fields follow your app's Vuetify [defaults](https://vuetifyjs.com/en/features/global-configuration/):
+
+```ts
+createVuetify({
+  defaults: {
+    VTextField: { variant: "outlined", color: "primary" },
+    VSelect: { variant: "outlined", color: "primary" },
+  },
+});
+```
+
+Plain and Card set nothing on their fields. Breeze and Fluid set their look (`variant`, and for Fluid `density` and
+`singleLine`) as Vuetify defaults for the field components, so they replace your defaults for those props only. Props
+in a field's `options` always win.
 
 Every field also gets CSS classes you can target:
 `dataforms-field`, `dataforms-<type>--<formId>_<field>`, `dataforms-<type>--<formId>`, `dataforms-<type>--<field>`.
@@ -738,6 +754,7 @@ async click(fields) {
 | Icons are empty squares                                         | Import `@mdi/font/css/materialdesignicons.css` or override the icons in the [plugin options](#plugin-options).                             |
 | Inputs render unstyled                                          | Import `vuetify/styles` and `@ianicdev/dataforms2/styles.css`.                                                                               |
 | Vuetify components don't get the app theme, `inject()` warnings, or "multiple Vue copies" errors | The host app is loading two copies of `vue`/`vuetify`/`pinia` (common with `npm link`). Add `resolve: { dedupe: ["vue", "vuetify", "pinia", "vue-i18n"] }` to the host's `vite.config`. |
+| Fields ignore the `defaults` of `createVuetify()`               | Update to 1.21.0 or later, and check that `npm ls vuetify` shows a single copy. In Breeze and Fluid rows, the theme's `variant` (and Fluid's `density` / `singleLine`) replace yours: set them in the field's `options`. |
 | Two forms share values                                          | Give each `<DataForm>` a unique `id`.                                                                                                        |
 | `Cannot find component type: X`                                 | Check the spelling of `type` (see [Field types](#field-types)).                                                                             |
 | Fields inside a tab don't open on error                         | For fields rendered by a `dynamic` component, list them in `dynamic.fields`.                                                                |

@@ -5,6 +5,19 @@ All notable changes to `@ianicdev/dataforms2` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions not listed were published without changes worth noting.
 
+## [1.21.0] - 2026-12-17
+
+### Changed
+
+- Fields follow your app's Vuetify `defaults` (`createVuetify({ defaults: { VTextField: { … } } })`). Plain and Card rows no longer set `variant`, `density`, `singleLine` or `color` on their fields. Breeze and Fluid rows set their look as Vuetify defaults instead of props: your other defaults still apply, and a field's `options` still win.
+- Plain and Card fields no longer force `color: "primary"`. Set it in your Vuetify defaults, or in a field's `options`, to keep it.
+- `vue`, `vuetify`, `pinia` and `vue-i18n` are peer dependencies. npm no longer installs a second copy for a version your app doesn't match, which kept your Vuetify defaults, theme and icons from reaching the forms: it warns instead.
+- Components of `dynamic` fields no longer receive `variant`, `density` and `singleLine` from Breeze and Fluid rows.
+
+### Fixed
+
+- Fields no longer get the row's theme name as their Vuetify `theme` prop, which could keep them from following your app's light / dark theme.
+
 ## [1.20.1] - 2026-12-16
 
 ### Changed
