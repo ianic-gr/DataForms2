@@ -75,10 +75,10 @@ export default defineI18nConfig(() => ({
     <DocsApiTable :rows="requirements" name-header="Package" type-header="Version" no-default />
 
     <DocsAlert type="warning" title="One copy of each">
-      <code>vue</code>, <code>vuetify</code>, <code>pinia</code> and <code>vue-i18n</code> are
+      <code>vue</code>, <code>vuetify</code>, <code>pinia</code>, <code>vue-i18n</code> and <code>moment</code> are
       <strong>peer dependencies</strong>: install them in your app and register Vuetify, Pinia and vue-i18n on it.
-      DataForms2 then uses your app's copy, so your Vuetify defaults, theme and icons reach the forms. Your app must
-      resolve a single copy of each.
+      DataForms2 then uses your app's copy, so your Vuetify defaults, theme and icons reach the forms, and the date
+      pickers follow your <code>moment.locale()</code>. Your app must resolve a single copy of each.
     </DocsAlert>
 
     <DocsHeading>Install</DocsHeading>

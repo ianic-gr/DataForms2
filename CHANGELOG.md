@@ -5,6 +5,15 @@ All notable changes to `@ianicdev/dataforms2` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions not listed were published without changes worth noting.
 
+## [1.21.1] - 2026-12-17
+
+### Changed
+
+- `moment` is a peer dependency, like `vue`, `vuetify`, `pinia` and `vue-i18n`: the date pickers use your app's copy, and follow a `moment.locale()` you set.
+- DataForms2 has no dependencies of its own. vee-validate, defu, DOMPurify and uuid are bundled, as before, and are no longer installed with it, nor are `vue-router`, `core-js` and the other packages only the docs site uses.
+- `@mdi/font` is an optional peer dependency.
+- The `VeeValidateConfig` type no longer imports vee-validate, so type-checking your app doesn't need it installed. Its `generateMessage` context is exported as `ValidationMessageContext`.
+
 ## [1.21.0] - 2026-12-17
 
 ### Changed

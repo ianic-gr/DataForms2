@@ -78,10 +78,14 @@ DataForms2 does **not** bundle these libraries. Your host app must provide and i
 | `moment`    | `^2.30` | Date parsing/formatting in the date pickers                      |
 | `@mdi/font` | `^7`    | Default icons (`mdi-*`). Optional if you override every icon.    |
 
-> `vue`, `vuetify`, `pinia` and `vue-i18n` are **peer dependencies**: install them in your app and register Vuetify,
-> Pinia and vue-i18n on it (see below). DataForms2 then uses your app's copy, so your Vuetify defaults, theme and icons
-> reach the forms. `moment` is installed with DataForms2. Make sure your app resolves to a single copy of each (see
-> [Troubleshooting](#troubleshooting)).
+> `vue`, `vuetify`, `pinia`, `vue-i18n` and `moment` are **peer dependencies**: install them in your app and register
+> Vuetify, Pinia and vue-i18n on it (see below). DataForms2 then uses your app's copy, so your Vuetify defaults, theme
+> and icons reach the forms, and the date pickers follow your `moment.locale()`. Make sure your app resolves to a single
+> copy of each (see [Troubleshooting](#troubleshooting)).
+
+```bash
+npm install vue vuetify pinia vue-i18n moment
+```
 
 ---
 

@@ -1,12 +1,33 @@
-import type { configure } from "vee-validate";
 import type { AnyRecord } from "./common.js";
 import type { FormApi } from "./api.js";
 import type { FormFields } from "./fields.js";
 import type { InputConfig } from "./input.js";
 
-/** vee-validate does not export its config interface, so derive it from `configure`. */
-// eslint-disable-next-line @typescript-eslint/no-empty-object-type
-export interface VeeValidateConfig extends NonNullable<Parameters<typeof configure>[0]> {}
+/** What vee-validate passes to `generateMessage`. */
+export interface ValidationMessageContext {
+  field: string;
+  name: string;
+  label?: string;
+  value: unknown;
+  form: Record<string, unknown>;
+  rule?: {
+    name: string;
+    params?: Record<string, unknown> | unknown[];
+  };
+}
+
+/**
+ * The options of vee-validate's `configure()`. Written out rather than imported, so the published types don't need
+ * vee-validate, which is bundled.
+ */
+export interface VeeValidateConfig {
+  bails?: boolean;
+  generateMessage?: (ctx: ValidationMessageContext) => string;
+  validateOnInput?: boolean;
+  validateOnChange?: boolean;
+  validateOnBlur?: boolean;
+  validateOnModelUpdate?: boolean;
+}
 
 /** Validation errors keyed by field name. */
 export type FormErrors = Record<string, string | string[] | undefined>;
